@@ -1,0 +1,2260 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="สื่อการเรียนรู้ฟิสิกส์ ม.6 หัวข้อ 20.3–20.4 ปฏิกิริยานิวเคลียร์ ฟิชชัน ฟิวชัน ประโยชน์และการป้องกันอันตรายจากรังสี โรงเรียนห้องสอนศึกษา ในพระอุปถัมภ์ฯ" />
+  <meta name="author" content="Nopphorn Somboonchai" />
+  <title>ฟิสิกส์ ม.6: หัวข้อ 20.3–20.4 ปฏิกิริยานิวเคลียร์และการใช้รังสี ☢️</title>
+
+  <!-- Preconnect for Typography & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+
+  <!-- Google Fonts: Prompt, Sarabun, Lora, Fira Code -->
+  <link rel="preload" as="style"
+    href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&family=Lora:ital,wght@0,400..700;1,400..700&family=Fira+Code:wght@400;500;700&display=swap" />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&family=Lora:ital,wght@0,400..700;1,400..700&family=Fira+Code:wght@400;500;700&display=swap" />
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- Local Offline KaTeX (No CDN) -->
+  <link rel="stylesheet" href="./vendor/katex/katex.min.css" />
+  <script defer src="./vendor/katex/katex.min.js"></script>
+  <script defer src="./vendor/katex/contrib/auto-render.min.js"></script>
+
+  <!-- Compiled Application Styles & Animations -->
+  <link rel="stylesheet" href="./assets/styles/style.css" />
+  <link rel="stylesheet" href="./assets/styles/animations.css" />
+</head>
+
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+  <a href="#main-content" class="skip-link">ข้ามไปยังเนื้อหาหลัก</a>
+
+  <!-- ==========================================================================
+       STICKY HEADER BANNER (PHYSICS LEARNING STANDARD v1.13.0)
+       ========================================================================== -->
+  <header class="text-white sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-3">
+      <div class="flex items-center gap-3">
+        <div
+          class="bg-indigo-500/20 text-cyan-300 p-3 rounded-xl border border-indigo-400/30 shadow-inner text-2xl flex items-center justify-center">
+          <i class="fa-solid fa-atom" aria-hidden="true"></i>
+        </div>
+        <div>
+          <p class="text-xl md:text-2xl font-bold tracking-wide text-white drop-shadow-md">
+            ฟิสิกส์ ม.6 บทที่ 20 ฟิสิกส์นิวเคลียร์และฟิสิกส์อนุภาค
+          </p>
+          <p class="text-xs md:text-sm text-cyan-200">
+            หัวข้อ 20.3–20.4 ปฏิกิริยานิวเคลียร์และการใช้รังสี | โรงเรียนห้องสอนศึกษา ในพระอุปถัมภ์ฯ
+          </p>
+        </div>
+      </div>
+
+      <div class="hidden md:flex items-center gap-2">
+        <span class="bg-black/40 text-cyan-300 px-3 py-1.5 rounded-full text-xs font-semibold border border-white/10">
+          <i class="fa-solid fa-graduation-cap mr-1" aria-hidden="true"></i> มัธยมศึกษาปีที่ 6
+        </span>
+        <button type="button" id="btn-header-home" data-nav-target="home" onclick="showSection('home')"
+          class="bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-lg text-xs font-medium border border-white/10 transition flex items-center gap-1 cursor-pointer">
+          <i class="fa-solid fa-house" aria-hidden="true"></i> หน้าแรก
+        </button>
+      </div>
+
+      <div class="w-full md:hidden flex items-center justify-between">
+        <span
+          class="bg-black/40 text-cyan-200 px-3 py-1.5 rounded-full text-[11px] font-semibold border border-white/10">
+          มัธยมศึกษาปีที่ 6
+        </span>
+        <button type="button" id="btn-mobile-menu" onclick="toggleMobileMenu()" aria-expanded="false"
+          aria-controls="mobile-menu"
+          class="bg-white/10 hover:bg-white/20 px-3 py-2 rounded-lg text-sm transition cursor-pointer"
+          aria-label="เปิด/ปิดเมนู">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-menu" aria-label="เมนูหลัก"
+      class="hidden md:hidden border-t border-white/10 bg-slate-950/95 backdrop-blur-md">
+      <div class="max-w-6xl mx-auto px-4 py-3 grid grid-cols-2 gap-2 text-sm font-medium text-white">
+        <button type="button" id="btn-mobile-home" data-nav-target="home" onclick="showSection('home')"
+          class="bg-white/10 hover:bg-white/20 rounded-lg py-2 transition cursor-pointer">หน้าหลัก</button>
+        <button type="button" data-nav-target="learn" onclick="showSection('learn')"
+          class="bg-white/10 hover:bg-white/20 rounded-lg py-2 transition cursor-pointer">บทเรียน PART A–E</button>
+        <button type="button" data-nav-target="simulations" onclick="showSection('simulations')"
+          class="bg-white/10 hover:bg-white/20 rounded-lg py-2 transition cursor-pointer">Simulations</button>
+        <button type="button" data-nav-target="practice" onclick="showSection('practice')"
+          class="bg-white/10 hover:bg-white/20 rounded-lg py-2 transition cursor-pointer">ฝึกทำโจทย์</button>
+        <button type="button" data-nav-target="exam" onclick="showSection('exam')"
+          class="bg-white/10 hover:bg-white/20 rounded-lg py-2 transition cursor-pointer">สอบเก็บคะแนน</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==========================================================================
+       MAIN CONTENT CONTAINER
+       ========================================================================== -->
+  <main id="main-content" class="flex-grow max-w-6xl w-full mx-auto px-4 py-6">
+
+    <!-- ========================================================================
+         SECTION 1: HOME / LANDING PORTAL (sec-home)
+         ======================================================================== -->
+    <section id="sec-home" class="space-y-8 animate-[fadeIn_0.5s_ease-out]">
+      <!-- Hero Welcome Card -->
+      <div
+        class="bg-gradient-to-br from-indigo-950/90 via-slate-900/95 to-slate-950 text-white rounded-3xl p-6 md:p-8 shadow-xl border border-indigo-500/30 flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
+        <div class="space-y-4 max-w-2xl relative z-10">
+          <div
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 text-cyan-300 border border-indigo-400/30 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+            ว33206 ฟิสิกส์ 6 | ภาคเรียนที่ 2 | 7 ชั่วโมง
+          </div>
+          <h2 tabindex="-1"
+            class="text-2xl md:text-3xl font-extrabold tracking-tight text-white leading-tight focus:outline-none">
+            20.3–20.4 พลังงานนิวเคลียร์ <br class="hidden sm:inline" />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-indigo-300 to-purple-300">
+              ฟิชชัน ฟิวชัน &amp; การใช้รังสี
+            </span>
+          </h2>
+          <p class="text-slate-300 text-sm md:text-base leading-relaxed">
+            เมื่อนิวเคลียสถูกกระตุ้นจะเกิดอะไรขึ้น พลังงานมหาศาลมาจากไหน?
+            เรียนรู้ฟิชชันและฟิวชัน คำนวณพลังงานจากมวลที่ลดลง (\(E = (\Delta m)c^2\))
+            แล้วดูว่าเรานำรังสีไปใช้ประโยชน์และป้องกันอันตรายอย่างไร
+          </p>
+          <div
+            class="flex items-center gap-3 bg-white/10 backdrop-blur-md px-4 py-2.5 rounded-xl border border-white/10 w-fit">
+            <div class="flex items-center gap-2 text-xs md:text-sm text-slate-200">
+              <i class="fa-solid fa-book-open-reader text-cyan-400 text-lg" aria-hidden="true"></i>
+              <span>เนื้อหา 5 ส่วน: <strong class="text-white">PART A–E</strong></span>
+            </div>
+            <button type="button" onclick="showSection('learn')"
+              class="text-cyan-300 hover:text-cyan-100 font-semibold text-xs flex items-center gap-1 transition ml-2 cursor-pointer">
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> เริ่มเรียน
+            </button>
+          </div>
+        </div>
+
+        <!-- Hero Graphic: Inline SVG — a slow neutron makes a uranium-235 nucleus split -->
+        <div class="w-full md:w-72 flex justify-center relative z-10">
+          <svg class="w-64 h-56 drop-shadow-xl" viewBox="0 0 250 195" fill="none" xmlns="http://www.w3.org/2000/svg"
+  role="img" aria-label="แผนภาพนิวตรอนชนนิวเคลียสหนัก แล้วแยกเป็นสองนิวเคลียสพร้อมนิวตรอนสามตัว และสมการ E เท่ากับ เดลตา m c กำลังสอง">
+  <circle cx="20" cy="70" r="7" fill="#94a3b8" stroke="#e2e8f0" stroke-width="1.5" />
+  <line x1="30" y1="70" x2="50" y2="70" stroke="#94a3b8" stroke-width="2.5" />
+  <polygon points="58,70 46,64 46,76" fill="#94a3b8" />
+  <circle cx="90" cy="70" r="30" fill="#f59e0b" stroke="#fef3c7" stroke-width="2" />
+  <text x="90" y="74" fill="#0f172a" font-size="11" font-weight="bold" font-family="Fira Code" text-anchor="middle">U-235</text>
+  <line x1="120" y1="55" x2="146" y2="40" stroke="#f87171" stroke-width="2.5" />
+  <polygon points="153,36 140,37 146,47" fill="#f87171" />
+  <line x1="120" y1="85" x2="146" y2="100" stroke="#38bdf8" stroke-width="2.5" />
+  <polygon points="153,104 146,93 140,103" fill="#38bdf8" />
+  <circle cx="178" cy="30" r="21" fill="#f87171" />
+  <text x="178" y="34" fill="#0f172a" font-size="10" font-weight="bold" font-family="Fira Code" text-anchor="middle">Ba-141</text>
+  <circle cx="176" cy="112" r="17" fill="#38bdf8" />
+  <text x="176" y="116" fill="#0f172a" font-size="9" font-weight="bold" font-family="Fira Code" text-anchor="middle">Kr-92</text>
+  <circle cx="222" cy="54" r="6" fill="#94a3b8" />
+  <circle cx="232" cy="72" r="6" fill="#94a3b8" />
+  <circle cx="222" cy="90" r="6" fill="#94a3b8" />
+  <text x="200" y="76" fill="#cbd5e1" font-size="10" font-weight="bold" font-family="Prompt" text-anchor="middle">3n</text>
+  <text x="90" y="124" fill="#7dd3fc" font-size="9.5" font-weight="bold" font-family="Prompt" text-anchor="middle">ฟิชชัน</text>
+  <rect x="12" y="148" width="104" height="30" rx="6" fill="#0f172a" stroke="#334155" />
+  <text x="64" y="168" fill="#38bdf8" font-size="10.5" font-weight="bold" font-family="Fira Code" text-anchor="middle">E = Δmc²</text>
+  <rect x="124" y="148" width="114" height="30" rx="6" fill="#0f172a" stroke="#334155" />
+  <text x="181" y="168" fill="#4ade80" font-size="10.5" font-weight="bold" font-family="Fira Code" text-anchor="middle">1 u = 931.5 MeV</text>
+</svg>
+        </div>
+      </div>
+
+      <!-- ======================================================================
+           4 MAIN ACTION NAVIGATION CARDS (all four available)
+           ====================================================================== -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- 1. Learn (available) -->
+        <button type="button" onclick="showSection('learn')" data-nav-card="learn" data-availability="available"
+          class="group text-left bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:border-blue-300 hover:shadow-md transition-all duration-300 relative overflow-hidden cursor-pointer">
+          <div
+            class="absolute top-0 right-0 w-24 h-24 bg-blue-50 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110">
+          </div>
+          <div
+            class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-xl mb-4 relative z-10">
+            <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+          </div>
+          <h3 class="text-lg font-bold text-slate-800 mb-2 flex items-center gap-2 relative z-10">
+            1. บทเรียน PART A–E <i
+              class="fa-solid fa-arrow-right text-sm text-blue-500 opacity-0 group-hover:opacity-100 transform -translate-x-2 group-hover:translate-x-0 transition-all"
+              aria-hidden="true"></i>
+          </h3>
+          <p class="text-sm text-slate-600 leading-relaxed relative z-10">
+            ปฏิกิริยานิวเคลียร์ ฟิชชัน ฟิวชัน การใช้ประโยชน์จากรังสี และการป้องกันอันตราย
+          </p>
+        </button>
+
+        <!-- 2. Simulations (available: SIM01, SIM02, SIM03, INFO01) -->
+        <button type="button" onclick="showSection('simulations')" data-nav-card="simulations"
+          data-availability="available"
+          class="group text-left bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:border-cyan-300 hover:shadow-md transition-all duration-300 relative overflow-hidden cursor-pointer">
+          <div
+            class="absolute top-0 right-0 w-24 h-24 bg-cyan-50 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110">
+          </div>
+          <div
+            class="w-12 h-12 bg-cyan-100 text-cyan-700 rounded-xl flex items-center justify-center text-xl mb-4 relative z-10">
+            <i class="fa-solid fa-flask" aria-hidden="true"></i>
+          </div>
+          <h3 class="text-lg font-bold text-slate-800 mb-2 flex items-center gap-2 relative z-10">
+            2. Simulations <i
+              class="fa-solid fa-arrow-right text-sm text-cyan-600 opacity-0 group-hover:opacity-100 transform -translate-x-2 group-hover:translate-x-0 transition-all"
+              aria-hidden="true"></i>
+          </h3>
+          <p class="text-sm text-slate-600 leading-relaxed relative z-10">
+            SIM01 ปฏิกิริยาลูกโซ่ — ลองตัวหน่วงและแท่งควบคุม ·
+            SIM02 ฟิชชันและฟิวชัน — ดุลสมการและคำนวณพลังงาน ·
+            SIM03 หาอายุด้วยคาร์บอน-14 ·
+            INFO01 เทียบปริมาณรังสี — ธรรมชาติ เกณฑ์ และผลต่อร่างกาย
+          </p>
+        </button>
+
+        <!-- 3. Practice (available: PRA01) -->
+        <button type="button" onclick="showSection('practice')" data-nav-card="practice"
+          data-availability="available"
+          class="group text-left bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:border-emerald-300 hover:shadow-md transition-all duration-300 relative overflow-hidden cursor-pointer">
+          <div
+            class="absolute top-0 right-0 w-24 h-24 bg-emerald-50 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110">
+          </div>
+          <div
+            class="w-12 h-12 bg-emerald-100 text-emerald-700 rounded-xl flex items-center justify-center text-xl mb-4 relative z-10">
+            <i class="fa-solid fa-pencil" aria-hidden="true"></i>
+          </div>
+          <h3 class="text-lg font-bold text-slate-800 mb-2 flex items-center gap-2 relative z-10">
+            3. ฝึกทำโจทย์ <i
+              class="fa-solid fa-arrow-right text-sm text-emerald-600 opacity-0 group-hover:opacity-100 transform -translate-x-2 group-hover:translate-x-0 transition-all"
+              aria-hidden="true"></i>
+          </h3>
+          <p class="text-sm text-slate-600 leading-relaxed relative z-10">
+            โจทย์ 20 ข้อ ครอบคลุม PART A–E ตรวจคำตอบทันที พร้อมคำอธิบายและวิธีคิด มีโหมดมาตรฐานและโหมดสุ่มตัวเลข
+          </p>
+        </button>
+
+        <!-- 4. Exam (available: EXAM01) -->
+        <button type="button" onclick="showSection('exam')" data-nav-card="exam" data-availability="available"
+          class="group text-left bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:border-indigo-300 hover:shadow-md transition-all duration-300 relative overflow-hidden cursor-pointer">
+          <div
+            class="absolute top-0 right-0 w-24 h-24 bg-indigo-50 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110">
+          </div>
+          <div
+            class="w-12 h-12 bg-indigo-100 text-indigo-700 rounded-xl flex items-center justify-center text-xl mb-4 relative z-10">
+            <i class="fa-solid fa-stopwatch" aria-hidden="true"></i>
+          </div>
+          <h3 class="text-lg font-bold text-slate-800 mb-2 flex items-center gap-2 relative z-10">
+            4. สอบเก็บคะแนน <i
+              class="fa-solid fa-arrow-right text-sm text-indigo-600 opacity-0 group-hover:opacity-100 transform -translate-x-2 group-hover:translate-x-0 transition-all"
+              aria-hidden="true"></i>
+          </h3>
+          <p class="text-sm text-slate-600 leading-relaxed relative z-10">
+            ข้อสอบจับเวลา 5 ข้อ 10 คะแนน เวลา 15 นาที เกณฑ์ผ่าน 60% ตรวจและให้คะแนนอัตโนมัติ
+          </p>
+        </button>
+      </div>
+
+      <!-- Learning objectives -->
+      <div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+        <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+          <i class="fa-solid fa-bullseye text-cyan-600" aria-hidden="true"></i> จุดประสงค์การเรียนรู้ (สสวท.)
+        </h3>
+        <p class="text-sm text-slate-600">เมื่อเรียนจบหัวข้อ 20.3–20.4 (ใช้เวลาเรียนประมาณ 7 ชั่วโมง) ผู้เรียนสามารถ:</p>
+        <ol class="list-decimal pl-5 space-y-1.5 text-sm text-slate-800">
+          <li>บอกความหมายของปฏิกิริยานิวเคลียร์ (PART A)</li>
+          <li>อธิบายฟิชชันและความสัมพันธ์ระหว่างมวลกับพลังงานที่ปลดปล่อยออกมา (PART A และ PART B)</li>
+          <li>คำนวณพลังงานนิวเคลียร์ที่ได้จากฟิชชัน (PART A และ PART B)</li>
+          <li>อธิบายฟิวชันและความสัมพันธ์ระหว่างมวลกับพลังงานที่ปลดปล่อยออกมา (PART C)</li>
+          <li>คำนวณพลังงานนิวเคลียร์ที่ได้จากฟิวชัน (PART C)</li>
+          <li>ยกตัวอย่างการนำรังสีไปใช้ประโยชน์ในด้านต่าง ๆ (PART D)</li>
+          <li>ยกตัวอย่างอันตรายของรังสีที่มีต่อร่างกาย (PART E)</li>
+          <li>บอกวิธีการป้องกันอันตรายจากรังสี (PART E)</li>
+        </ol>
+        <p class="text-sm text-slate-700 leading-relaxed">
+          <strong>คำถามสำคัญ:</strong> พลังงานนิวเคลียร์มาจากไหน และเราจะใช้รังสีให้ได้ประโยชน์อย่างปลอดภัยได้อย่างไร
+        </p>
+      </div>
+
+      <!-- ======================================================================
+           5 QUICK CONCEPT SUMMARY CARDS (DARK SLATE BOX — สสวท. 20.3–20.4)
+           ====================================================================== -->
+      <div
+        class="bg-gradient-to-r from-slate-900 to-slate-950 p-6 rounded-2xl border border-slate-800 text-white shadow-lg space-y-4">
+        <div class="border-b border-slate-800 pb-3 flex items-center justify-between flex-wrap gap-2">
+          <h3 class="text-base font-bold text-slate-200 flex items-center gap-2">
+            <i class="fa-solid fa-atom text-cyan-400" aria-hidden="true"></i> สรุปแก่นทฤษฎีและสูตรสำคัญประจำหัวข้อ 20.3–20.4 (สสวท.)
+          </h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div
+  class="bg-black/30 p-4 rounded-xl border border-white/10 hover:border-cyan-500/50 transition flex flex-col justify-between gap-3">
+  <div>
+    <div class="text-cyan-400 font-bold text-xs mb-1 uppercase tracking-wider flex items-center gap-1.5">
+      <i class="fa-solid fa-atom" aria-hidden="true"></i> PART A · 20.3.1 ฟิชชัน
+    </div>
+    <h4 class="font-bold text-sm mb-2 text-slate-100">นิวเคลียสหนักแยกเป็นสอง</h4>
+    <p class="text-xs text-slate-300 leading-relaxed mb-2">นิวเคลียสจับนิวตรอนพลังงานต่ำ แล้วแยกเป็นนิวเคลียสเล็กลง พร้อมนิวตรอน 2–3 ตัวและพลังงาน</p>
+    <div class="text-xs font-mono text-cyan-300 bg-black/40 p-2 rounded text-center border border-white/5 mb-2">
+      \( E = (\Delta m)c^2 \)
+    </div>
+    <ul class="space-y-1 text-[11px] text-slate-300 list-disc pl-4 leading-normal">
+      <li>ผลรวมเลขมวลและเลขอะตอมก่อนและหลังเท่ากัน</li>
+      <li>1 u เทียบเท่า 931.494 MeV</li>
+    </ul>
+  </div>
+  <button type="button" onclick="openLearnPart('part-a')"
+    class="self-start text-cyan-300 hover:text-cyan-100 font-semibold text-xs flex items-center gap-1 cursor-pointer">
+    ไปที่ PART A <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+  </button>
+</div>
+<div
+  class="bg-black/30 p-4 rounded-xl border border-white/10 hover:border-blue-500/50 transition flex flex-col justify-between gap-3">
+  <div>
+    <div class="text-blue-400 font-bold text-xs mb-1 uppercase tracking-wider flex items-center gap-1.5">
+      <i class="fa-solid fa-bolt" aria-hidden="true"></i> PART B · 20.3.1 ลูกโซ่และโรงไฟฟ้า
+    </div>
+    <h4 class="font-bold text-sm mb-2 text-slate-100">ควบคุมนิวตรอนคือควบคุมพลังงาน</h4>
+    <p class="text-xs text-slate-300 leading-relaxed mb-2">ปฏิกิริยาลูกโซ่เกิดเมื่อนิวตรอนจากฟิชชันทำให้เกิดฟิชชันต่อ</p>
+    <ul class="space-y-1 text-[11px] text-slate-300 list-disc pl-4 leading-normal">
+      <li>ตัวหน่วงทำให้นิวตรอนช้าลง</li>
+      <li>แท่งควบคุมจับนิวตรอนส่วนเกิน</li>
+    </ul>
+  </div>
+  <button type="button" onclick="openLearnPart('part-b')"
+    class="self-start text-cyan-300 hover:text-cyan-100 font-semibold text-xs flex items-center gap-1 cursor-pointer">
+    ไปที่ PART B <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+  </button>
+</div>
+<div
+  class="bg-black/30 p-4 rounded-xl border border-white/10 hover:border-purple-500/50 transition flex flex-col justify-between gap-3">
+  <div>
+    <div class="text-purple-400 font-bold text-xs mb-1 uppercase tracking-wider flex items-center gap-1.5">
+      <i class="fa-solid fa-sun" aria-hidden="true"></i> PART C · 20.3.2 ฟิวชัน
+    </div>
+    <h4 class="font-bold text-sm mb-2 text-slate-100">นิวเคลียสเบารวมกัน</h4>
+    <p class="text-xs text-slate-300 leading-relaxed mb-2">ฟิวชันเป็นแหล่งพลังงานของดวงอาทิตย์ ต้องใช้อุณหภูมิและความดันสูงมาก</p>
+    <div class="text-xs font-mono text-cyan-300 bg-black/40 p-2 rounded text-center border border-white/5 mb-2">
+      \( {}^{2}_{1}\text{H} + {}^{3}_{1}\text{H} \rightarrow {}^{4}_{2}\text{He} + {}^{1}_{0}\text{n} \)
+    </div>
+    <ul class="space-y-1 text-[11px] text-slate-300 list-disc pl-4 leading-normal">
+      <li>ให้พลังงานประมาณ 17.59 MeV</li>
+      <li>พลังงานต่อมวลมากกว่าฟิชชันในตัวอย่างของหนังสือ</li>
+    </ul>
+  </div>
+  <button type="button" onclick="openLearnPart('part-c')"
+    class="self-start text-cyan-300 hover:text-cyan-100 font-semibold text-xs flex items-center gap-1 cursor-pointer">
+    ไปที่ PART C <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+  </button>
+</div>
+<div
+  class="bg-black/30 p-4 rounded-xl border border-white/10 hover:border-cyan-500/50 transition flex flex-col justify-between gap-3">
+  <div>
+    <div class="text-amber-400 font-bold text-xs mb-1 uppercase tracking-wider flex items-center gap-1.5">
+      <i class="fa-solid fa-hand-holding-medical" aria-hidden="true"></i> PART D · 20.4.1 ประโยชน์ของรังสี
+    </div>
+    <h4 class="font-bold text-sm mb-2 text-slate-100">ใช้สมบัติของรังสีให้เป็นประโยชน์</h4>
+    <p class="text-xs text-slate-300 leading-relaxed mb-2">การแพทย์ โบราณคดี อุตสาหกรรม เกษตรกรรม และความปลอดภัย</p>
+    <div class="text-xs font-mono text-cyan-300 bg-black/40 p-2 rounded text-center border border-white/5 mb-2">
+      \( t = \dfrac{T_{\frac{1}{2}}}{0.693}\ln\dfrac{A_0}{A} \)
+    </div>
+    <ul class="space-y-1 text-[11px] text-slate-300 list-disc pl-4 leading-normal">
+      <li>คาร์บอน-14 ครึ่งชีวิต 5730 ปี</li>
+      <li>อเมริเซียม-241 ในอุปกรณ์ตรวจจับควัน</li>
+    </ul>
+  </div>
+  <button type="button" onclick="openLearnPart('part-d')"
+    class="self-start text-cyan-300 hover:text-cyan-100 font-semibold text-xs flex items-center gap-1 cursor-pointer">
+    ไปที่ PART D <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+  </button>
+</div>
+<div
+  class="bg-black/30 p-4 rounded-xl border border-white/10 hover:border-emerald-500/50 transition flex flex-col justify-between gap-3">
+  <div>
+    <div class="text-emerald-400 font-bold text-xs mb-1 uppercase tracking-wider flex items-center gap-1.5">
+      <i class="fa-solid fa-shield-halved" aria-hidden="true"></i> PART E · 20.4.2 การป้องกัน
+    </div>
+    <h4 class="font-bold text-sm mb-2 text-slate-100">เวลา ระยะทาง เครื่องกำบัง</h4>
+    <p class="text-xs text-slate-300 leading-relaxed mb-2">เราได้รับรังสีจากธรรมชาติตลอดเวลา รังสีปริมาณมากทำลายเซลล์และดีเอ็นเอ</p>
+    <ul class="space-y-1 text-[11px] text-slate-300 list-disc pl-4 leading-normal">
+      <li>ประชาชนไม่ควรได้รับเกิน 1 mSv ต่อปี (ไม่รวมธรรมชาติและการแพทย์)</li>
+      <li>แจ้งเหตุรังสี: ปส. สายด่วน 1296</li>
+    </ul>
+  </div>
+  <button type="button" onclick="openLearnPart('part-e')"
+    class="self-start text-cyan-300 hover:text-cyan-100 font-semibold text-xs flex items-center gap-1 cursor-pointer">
+    ไปที่ PART E <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+  </button>
+</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SECTION 2: LEARN (sec-learn — 5 Sub-Tabs: PART A–E)
+         ======================================================================== -->
+    <section id="sec-learn" class="hidden space-y-6 animate-[fadeIn_0.3s_ease-out]">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <h2 tabindex="-1" class="text-2xl font-bold text-slate-800 focus:outline-none">
+            📖 บทเรียน: ปฏิกิริยานิวเคลียร์และการใช้รังสี
+          </h2>
+          <p class="text-sm text-slate-600">
+            PART A ฟิชชัน · PART B ปฏิกิริยาลูกโซ่และโรงไฟฟ้า · PART C ฟิวชัน · PART D ประโยชน์ของรังสี · PART E อันตรายและการป้องกัน
+          </p>
+        </div>
+        <button type="button" onclick="showSection('home')"
+          class="self-start sm:self-auto px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-sm font-semibold border border-slate-200 transition flex items-center gap-1.5 cursor-pointer">
+          <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> กลับหน้าแรก
+        </button>
+      </div>
+
+      <!-- 5 Sub-Tab Navigation Pills -->
+      <div role="tablist" aria-label="ส่วนของบทเรียน"
+        class="flex items-center gap-2 bg-slate-100 p-1.5 rounded-xl border border-slate-200 overflow-x-auto">
+        <button type="button" role="tab" id="btn-tab-part-a" aria-controls="learn-tab-part-a" aria-selected="true"
+          onclick="switchLearnTab('part-a')"
+          class="flex-1 min-w-[160px] text-center py-2.5 text-xs md:text-sm font-bold rounded-lg transition-all duration-200 bg-white text-blue-600 shadow-sm cursor-pointer">
+          PART A · 20.3.1 ฟิชชัน
+        </button>
+        <button type="button" role="tab" id="btn-tab-part-b" aria-controls="learn-tab-part-b" aria-selected="false"
+          onclick="switchLearnTab('part-b')"
+          class="flex-1 min-w-[160px] text-center py-2.5 text-xs md:text-sm font-bold rounded-lg transition-all duration-200 text-slate-500 hover:text-slate-800 hover:bg-slate-200/50 cursor-pointer">
+          PART B · ลูกโซ่และโรงไฟฟ้า
+        </button>
+        <button type="button" role="tab" id="btn-tab-part-c" aria-controls="learn-tab-part-c" aria-selected="false"
+          onclick="switchLearnTab('part-c')"
+          class="flex-1 min-w-[160px] text-center py-2.5 text-xs md:text-sm font-bold rounded-lg transition-all duration-200 text-slate-500 hover:text-slate-800 hover:bg-slate-200/50 cursor-pointer">
+          PART C · 20.3.2 ฟิวชัน
+        </button>
+        <button type="button" role="tab" id="btn-tab-part-d" aria-controls="learn-tab-part-d" aria-selected="false"
+          onclick="switchLearnTab('part-d')"
+          class="flex-1 min-w-[160px] text-center py-2.5 text-xs md:text-sm font-bold rounded-lg transition-all duration-200 text-slate-500 hover:text-slate-800 hover:bg-slate-200/50 cursor-pointer">
+          PART D · 20.4.1 ประโยชน์
+        </button>
+        <button type="button" role="tab" id="btn-tab-part-e" aria-controls="learn-tab-part-e" aria-selected="false"
+          onclick="switchLearnTab('part-e')"
+          class="flex-1 min-w-[160px] text-center py-2.5 text-xs md:text-sm font-bold rounded-lg transition-all duration-200 text-slate-500 hover:text-slate-800 hover:bg-slate-200/50 cursor-pointer">
+          PART E · 20.4.2 ป้องกัน
+        </button>
+      </div>
+
+      <!-- PART A -->
+<div id="learn-tab-part-a" role="tabpanel" aria-labelledby="btn-tab-part-a" tabindex="0" class="space-y-6">
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-lg font-bold text-cyan-700 flex items-center gap-2">
+  <i class="fa-solid fa-atom" aria-hidden="true"></i> PART A · 20.3 ปฏิกิริยานิวเคลียร์ และ 20.3.1 ฟิชชัน
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed">ระหว่าง พ.ศ. 2457–2462 รัทเทอร์ฟอร์ดยิงอนุภาคแอลฟาจากธาตุกัมมันตรังสีไปชนนิวเคลียสของไนโตรเจน-14 แล้วพบนิวเคลียสของไฮโดรเจนพลังงานสูงออกมา ต่อมาใน พ.ศ. 2468 แพทริก แบล็กเกต วิเคราะห์ภาพถ่ายรอยทางของอนุภาค และพิสูจน์ได้ว่านิวเคลียสของไนโตรเจน-14 เปลี่ยนเป็นออกซิเจน-17</p>
+<div class="sim-formula-box rounded-2xl p-4 md:p-5 space-y-3">
+  <div class="sim-formula-title">การกระตุ้นให้นิวเคลียสเปลี่ยนแปลงครั้งแรกโดยมนุษย์</div>
+  <div class="grid grid-cols-1 gap-3">
+    <div class="sim-formula-item">
+      <div class="sim-formula-label">ผลการวิเคราะห์ของแบล็กเกต</div>
+      <div class="sim-formula-math-accent">\( {}^{14}_{7}\text{N} + {}^{4}_{2}\text{He} \rightarrow {}^{17}_{8}\text{O} + {}^{1}_{1}\text{H} \)</div>
+    </div>
+  </div>
+</div>
+<p class="text-sm text-slate-700 leading-relaxed">กระบวนการที่<strong>นิวเคลียสมีการเปลี่ยนแปลงองค์ประกอบภายในเมื่อได้รับการกระตุ้น</strong> เรียกว่า <strong>ปฏิกิริยานิวเคลียร์</strong> (nuclear reaction) ต่างจากการสลายของนิวเคลียสกัมมันตรังสีที่เกิดขึ้นเองตามธรรมชาติ (บางแหล่งเรียนรู้จัดให้การสลายเป็นปฏิกิริยานิวเคลียร์ชนิดหนึ่ง)</p>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-scale-balanced text-cyan-600" aria-hidden="true"></i> ดุลสมการปฏิกิริยานิวเคลียร์
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed">ใช้หลักเดียวกับสมการการสลาย: ผลรวมของเลขมวล และผลรวมของเลขอะตอม ก่อนและหลังปฏิกิริยาต้องเท่ากัน</p>
+<div class="sim-formula-box rounded-2xl p-4 md:p-5 space-y-3">
+  <div class="sim-formula-title">หาอนุภาคที่ไม่ทราบค่า X</div>
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+    <div class="sim-formula-item">
+      <div class="sim-formula-label">ตัวอย่างสมการ</div>
+      <div class="sim-formula-math">\( {}^{10}_{5}\text{B} + {}^{4}_{2}\text{He} \rightarrow {}^{A}_{Z}\text{X} + {}^{1}_{1}\text{H} \)</div>
+    </div>
+    <div class="sim-formula-item">
+      <div class="sim-formula-label">ดุลเลขมวลและเลขอะตอม</div>
+      <div class="sim-formula-math-accent">\( A = 10 + 4 - 1 = 13,\quad Z = 5 + 2 - 1 = 6 \;\Rightarrow\; \text{X} = {}^{13}_{6}\text{C} \)</div>
+    </div>
+  </div>
+</div>
+<h4 class="text-sm font-bold text-slate-800">เปลี่ยนธาตุอื่นให้เป็นทองคำได้จริง แต่ไม่คุ้มค่า</h4>
+<div class="sim-formula-box rounded-2xl p-4 md:p-5 space-y-3">
+  <div class="sim-formula-title">ปฏิกิริยาที่ให้ทองคำ-197</div>
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+    <div class="sim-formula-item">
+      <div class="sim-formula-label">จากแพลทินัม-196</div>
+      <div class="sim-formula-math">\( {}^{196}_{78}\text{Pt} + {}^{2}_{1}\text{H} \rightarrow {}^{197}_{79}\text{Au} + {}^{1}_{0}\text{n} \)</div>
+    </div>
+    <div class="sim-formula-item">
+      <div class="sim-formula-label">จากปรอท-199</div>
+      <div class="sim-formula-math">\( {}^{199}_{80}\text{Hg} + {}^{2}_{1}\text{H} \rightarrow {}^{197}_{79}\text{Au} + {}^{4}_{2}\text{He} \)</div>
+    </div>
+    <div class="sim-formula-item">
+      <div class="sim-formula-label">จากปรอท-198 ด้วยนิวตรอน</div>
+      <div class="sim-formula-math">\( {}^{198}_{80}\text{Hg} + {}^{1}_{0}\text{n} \rightarrow {}^{197}_{79}\text{Au} + {}^{2}_{1}\text{H} \)</div>
+    </div>
+    <div class="sim-formula-item">
+      <div class="sim-formula-label">จากปรอท-198 ด้วยรังสีแกมมา</div>
+      <div class="sim-formula-math">\( {}^{198}_{80}\text{Hg} + \gamma \rightarrow {}^{197}_{79}\text{Au} + {}^{1}_{1}\text{H} \)</div>
+    </div>
+  </div>
+</div>
+<p class="text-sm text-slate-700 leading-relaxed">ต้องใช้อนุภาคพลังงานสูงมาก ค่าใช้จ่ายจึงสูงกว่ามูลค่าของทองคำที่ได้ แต่การศึกษาแนวทางนี้นำไปสู่การค้นพบธาตุใหม่ และปฏิกิริยาที่ให้พลังงานมหาศาล คือฟิชชันและฟิวชัน</p>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-burst text-rose-600" aria-hidden="true"></i> การค้นพบฟิชชัน
+</h3>
+<ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700 leading-relaxed">
+  <li>พ.ศ. 2477 เอนรีโก แฟร์มี ยิงนิวตรอนไปชนนิวเคลียสของธาตุต่าง ๆ นิวตรอนไม่มีประจุ จึงไม่ถูกแรงไฟฟ้าผลัก เมื่อใช้นิวตรอนพลังงานต่ำชนยูเรเนียมได้ธาตุใหม่หลายชนิด แต่ยังอธิบายไม่ได้</li>
+  <li>พ.ศ. 2482 ออตโต ฮาห์น และฟริทซ์ สตราสมันน์ พบว่าหนึ่งในธาตุที่ได้คือแบเรียม-139 (เลขอะตอม 56) ซึ่งมีเลขอะตอมประมาณครึ่งหนึ่งของยูเรเนียม</li>
+  <li>ลิเซ ไมท์เนอร์ และออตโต ฟริช อธิบายว่านิวเคลียสยูเรเนียมจับนิวตรอนไว้ กลายเป็นนิวเคลียสในสถานะกระตุ้น แล้วแยกออกเป็นสองนิวเคลียสที่เล็กกว่า ฟริชเรียกปฏิกิริยานี้ว่า <strong>ฟิชชัน</strong> (fission)</li>
+</ul>
+<div class="sim-formula-box rounded-2xl p-4 md:p-5 space-y-3">
+  <div class="sim-formula-title">ฟิชชันของยูเรเนียม-235 (เครื่องหมาย * หมายถึงนิวเคลียสในสถานะกระตุ้น)</div>
+  <div class="grid grid-cols-1 gap-3">
+    <div class="sim-formula-item">
+      <div class="sim-formula-label">ตัวอย่างหนึ่งของฟิชชัน</div>
+      <div class="sim-formula-math-accent">\( {}^{1}_{0}\text{n} + {}^{235}_{92}\text{U} \rightarrow {}^{236}_{92}\text{U}^* \rightarrow {}^{141}_{56}\text{Ba} + {}^{92}_{36}\text{Kr} + 3\,{}^{1}_{0}\text{n} \)</div>
+    </div>
+  </div>
+</div>
+<p class="text-sm text-slate-700 leading-relaxed">คู่นิวเคลียสที่ได้จากฟิชชันของยูเรเนียมมีมากกว่า 40 ชนิด เลขอะตอมอยู่ระหว่าง 30 ถึง 63 เลขมวลอยู่ระหว่าง 72 ถึง 158 ทุกครั้งมีพลังงานและนิวตรอนพลังงานสูงออกมาด้วย โดยเฉลี่ยครั้งละ 2 ถึง 3 นิวตรอน</p>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-square-root-variable text-purple-600" aria-hidden="true"></i> พลังงานนิวเคลียร์มาจากมวลที่ลดลง
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed">พลังงานที่ปล่อยออกมาจากปฏิกิริยานิวเคลียร์เรียกว่า <strong>พลังงานนิวเคลียร์</strong> (nuclear energy) หลังเกิดฟิชชัน มวลรวมของอนุภาคน้อยกว่าก่อนเกิด มวลที่ลดลงนี้เปลี่ยนเป็นพลังงาน</p>
+<div class="sim-formula-box rounded-2xl p-4 md:p-5 space-y-3">
+  <div class="sim-formula-title">ความสัมพันธ์ระหว่างมวลกับพลังงาน</div>
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+    <div class="sim-formula-item">
+      <div class="sim-formula-label">สมการ (20.11)</div>
+      <div class="sim-formula-math-accent">\( E = (\Delta m)c^2 \)</div>
+    </div>
+    <div class="sim-formula-item">
+      <div class="sim-formula-label">คำนวณด้วยหน่วย u</div>
+      <div class="sim-formula-math">\( E = (\Delta m\ \text{ใน u})(931.494\ \text{MeV/u}) \)</div>
+    </div>
+  </div>
+</div>
+<p class="text-sm text-slate-700 leading-relaxed">\(\Delta m\) คือผลต่างระหว่างมวลก่อนและหลังปฏิกิริยา เว็บนี้ใช้ 1 u เทียบเท่า 931.494 MeV (หนังสือเรียนปัดเป็น 931.5 MeV)</p>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-calculator text-blue-600" aria-hidden="true"></i> ตัวอย่างคำนวณ
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed">ตัวอย่าง 20.10 จากหนังสือเรียน หน้า 166 ตัวเลขทุกค่าคำนวณจากโมดูลฟิสิกส์ของโปรเจกต์</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+  <div data-worked-example="fission-u235" data-example-label="ตัวอย่าง 20.10"
+    class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3 min-w-0"></div>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-4">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-lightbulb text-amber-500" aria-hidden="true"></i> ความรู้เพิ่มเติม
+</h3>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+<div class="rounded-xl border border-indigo-200 bg-indigo-50 p-4 space-y-1 min-w-0">
+  <div class="text-sm font-bold text-indigo-900 flex flex-wrap items-center gap-2">
+    เอนรีโก แฟร์มี (พ.ศ. 2444–2497)
+    <span class="text-xs font-semibold text-indigo-800 bg-white border border-indigo-200 px-2 py-0.5 rounded-full">เสริม</span>
+  </div>
+  <p class="text-sm text-slate-700 leading-relaxed">นักฟิสิกส์ชาวอิตาลี ได้รับรางวัลโนเบลสาขาฟิสิกส์ พ.ศ. 2481 และเป็นผู้สร้างเครื่องปฏิกรณ์นิวเคลียร์</p>
+</div>
+<div class="rounded-xl border border-indigo-200 bg-indigo-50 p-4 space-y-1 min-w-0">
+  <div class="text-sm font-bold text-indigo-900 flex flex-wrap items-center gap-2">
+    ฮาห์น ไมท์เนอร์ และผู้ร่วมค้นพบ
+    <span class="text-xs font-semibold text-indigo-800 bg-white border border-indigo-200 px-2 py-0.5 rounded-full">เสริม</span>
+  </div>
+  <p class="text-sm text-slate-700 leading-relaxed">ฮาห์นได้รับรางวัลโนเบลสาขาเคมี พ.ศ. 2487 ส่วนชื่อของไมท์เนอร์ถูกนำไปตั้งเป็นชื่อธาตุเลขอะตอม 109 คือ ไมท์เนเรียม (Mt)</p>
+</div>
+<div class="rounded-xl border border-indigo-200 bg-indigo-50 p-4 space-y-1 min-w-0">
+  <div class="text-sm font-bold text-indigo-900 flex flex-wrap items-center gap-2">
+    ธาตุอื่นที่เกิดฟิชชันได้
+    <span class="text-xs font-semibold text-indigo-800 bg-white border border-indigo-200 px-2 py-0.5 rounded-full">เสริม</span>
+  </div>
+  <p class="text-sm text-slate-700 leading-relaxed">พลูโทเนียม-239 เกิดฟิชชันด้วยนิวตรอนช้าได้เช่นเดียวกับยูเรเนียม-235 ส่วนทอเรียม-232 ต้องใช้นิวตรอนเร็วที่มีพลังงานมากกว่าประมาณ 1 MeV</p>
+</div>
+<div class="rounded-xl border border-indigo-200 bg-indigo-50 p-4 space-y-1 min-w-0">
+  <div class="text-sm font-bold text-indigo-900 flex flex-wrap items-center gap-2">
+    ธาตุหนัก ธาตุเบา
+    <span class="text-xs font-semibold text-indigo-800 bg-white border border-indigo-200 px-2 py-0.5 rounded-full">เสริม</span>
+  </div>
+  <p class="text-sm text-slate-700 leading-relaxed">ธาตุหนักมีเลขมวลตั้งแต่ 150 ขึ้นไป ธาตุเบามีเลขมวล 1–25 และธาตุขนาดกลางมีเลขมวล 25–150</p>
+</div>
+</div>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-circle-question text-rose-600" aria-hidden="true"></i> ความเข้าใจคลาดเคลื่อนที่พบบ่อย (PART A)
+</h3>
+<div class="space-y-3">
+  <div class="grid grid-cols-1 md:grid-cols-2 rounded-xl border border-slate-200 overflow-hidden">
+    <div class="bg-rose-50 p-4 text-sm text-rose-950 space-y-1">
+      <div class="font-bold text-rose-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> ความเข้าใจคลาดเคลื่อน</div>
+      <p>"นิวตรอนที่ทำให้เกิดฟิชชันต้องมีพลังงานสูง"</p>
+    </div>
+    <div class="bg-emerald-50 p-4 text-sm text-emerald-950 space-y-1">
+      <div class="font-bold text-emerald-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> แนวคิดที่ถูกต้อง</div>
+      <p>นิวตรอนที่ทำให้เกิดฟิชชันของยูเรเนียม-235 เป็นนิวตรอนพลังงานต่ำ (นิวตรอนช้า)</p>
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 rounded-xl border border-slate-200 overflow-hidden">
+    <div class="bg-rose-50 p-4 text-sm text-rose-950 space-y-1">
+      <div class="font-bold text-rose-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> ความเข้าใจคลาดเคลื่อน</div>
+      <p>"นิวตรอนความเร็วสูงชนจนนิวเคลียสแตก เหมือนกระสุนยิงวัตถุแตก"</p>
+    </div>
+    <div class="bg-emerald-50 p-4 text-sm text-emerald-950 space-y-1">
+      <div class="font-bold text-emerald-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> แนวคิดที่ถูกต้อง</div>
+      <p>นิวเคลียสจับนิวตรอนพลังงานต่ำไว้ กลายเป็นนิวเคลียสที่ไม่เสถียร แล้วจึงแยกออกจากกัน</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-lightbulb text-amber-500" aria-hidden="true"></i> ชวนคิด
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed">เหตุใดนิวตรอนจึงเข้าไปถึงนิวเคลียสได้ง่ายกว่าอนุภาคแอลฟา</p>
+<details class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800">
+  <summary class="cursor-pointer font-semibold text-blue-700">ดูแนวคำตอบ</summary>
+  <p class="mt-2 leading-relaxed">อนุภาคแอลฟามีประจุ +2e จึงถูกนิวเคลียสซึ่งมีประจุบวกผลักออก ส่วนนิวตรอนไม่มีประจุไฟฟ้า จึงไม่ได้รับอิทธิพลจากแรงไฟฟ้า</p>
+</details>
+</div>
+
+<div class="rounded-xl border border-cyan-200 bg-cyan-50 p-3 text-sm text-slate-700 flex items-center justify-between gap-3 flex-wrap"
+  data-availability="available" data-link="sim02">
+  <span class="flex items-center gap-2">
+    <i class="fa-solid fa-diagram-project text-cyan-700" aria-hidden="true"></i>
+    <span>SIM02 ฟิชชันและฟิวชัน: เลือกปฏิกิริยา ตรวจการดุลเลขมวลและเลขอะตอม แล้วดูมวลที่ลดลงกับพลังงานที่ได้</span>
+  </span>
+  <button type="button" onclick="openSimulation('sim02')"
+    class="min-h-[44px] px-4 py-2 bg-cyan-600 hover:bg-cyan-700 text-white text-sm font-bold rounded-lg transition cursor-pointer flex items-center gap-1.5">
+    <i class="fa-solid fa-flask" aria-hidden="true"></i> เปิดหน้า Simulations
+  </button>
+</div>
+
+<div class="rounded-2xl p-5 md:p-6 border border-indigo-300 bg-indigo-50 space-y-3">
+  <h3 class="text-base font-bold text-indigo-900 flex items-center gap-2">
+    <i class="fa-solid fa-link" aria-hidden="true"></i> จากฟิชชันครั้งเดียวสู่การใช้งาน
+  </h3>
+  <p class="text-sm text-indigo-950 leading-relaxed">ฟิชชันหนึ่งครั้งปล่อยนิวตรอนออกมา 2–3 ตัว <strong>คำถามต่อไป:</strong> ถ้านิวตรอนเหล่านี้ทำให้เกิดฟิชชันต่อไปเรื่อย ๆ จะเกิดอะไรขึ้น และควบคุมอย่างไร</p>
+  <button type="button" onclick="openLearnPart('part-b')"
+    class="px-4 py-2 bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-bold rounded-lg transition cursor-pointer inline-flex items-center gap-2">
+    ไปที่ PART B: พลังงานฟิชชันและโรงไฟฟ้า <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+  </button>
+</div>
+</div>
+
+      <!-- PART B -->
+<div id="learn-tab-part-b" role="tabpanel" aria-labelledby="btn-tab-part-b" tabindex="0" class="hidden space-y-6">
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-lg font-bold text-cyan-700 flex items-center gap-2">
+  <i class="fa-solid fa-bolt" aria-hidden="true"></i> PART B · 20.3.1 ปฏิกิริยาลูกโซ่และโรงไฟฟ้านิวเคลียร์
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed">ฟิชชันของยูเรเนียม-235 หนึ่งนิวเคลียสให้พลังงานมากกว่าการเผาคาร์บอนหนึ่งอะตอมหลายสิบล้านเท่า (หนังสือเรียนระบุว่าประมาณ 10 ล้านเท่า) ถ้าทำให้ฟิชชันเกิดต่อเนื่องกับนิวเคลียสจำนวนมาก จะได้พลังงานปริมาณมหาศาล</p>
+<p class="text-sm text-slate-700 leading-relaxed">พ.ศ. 2485 แฟร์มีสร้างและควบคุมฟิชชันต่อเนื่องได้สำเร็จเป็นครั้งแรก โดยใช้<strong>แกรไฟต์</strong>หน่วงนิวตรอนพลังงานสูงจากฟิชชันให้ช้าลง จนเหมาะกับการทำให้เกิดฟิชชันครั้งต่อไป การเกิดฟิชชันต่อเนื่องแบบนี้เรียกว่า <strong>ปฏิกิริยาลูกโซ่</strong> (chain reaction)</p>
+<p class="text-sm text-slate-700 leading-relaxed">แฟร์มีใช้<strong>แท่งแคดเมียม</strong>ซึ่งจับนิวตรอนได้ดีหย่อนลงในบริเวณที่เกิดปฏิกิริยา เพื่อไม่ให้อัตราการเกิดปฏิกิริยาลูกโซ่มากเกินไป ระบบนี้คือ <strong>เครื่องปฏิกรณ์นิวเคลียร์</strong> (nuclear reactor) เครื่องแรกของโลก ชื่อชิคาโกไพล์วัน (Chicago Pile 1)</p>
+</div>
+
+<div class="rounded-xl border border-cyan-200 bg-cyan-50 p-3 text-sm text-slate-700 flex items-center justify-between gap-3 flex-wrap"
+  data-availability="available" data-link="sim01">
+  <span class="flex items-center gap-2">
+    <i class="fa-solid fa-diagram-project text-cyan-700" aria-hidden="true"></i>
+    <span>SIM01 ปฏิกิริยาลูกโซ่: เปิดปิดตัวหน่วง และเลื่อนแท่งควบคุม แล้วดูจำนวนนิวตรอนในแต่ละรุ่น</span>
+  </span>
+  <button type="button" onclick="openSimulation('sim01')"
+    class="min-h-[44px] px-4 py-2 bg-cyan-600 hover:bg-cyan-700 text-white text-sm font-bold rounded-lg transition cursor-pointer flex items-center gap-1.5">
+    <i class="fa-solid fa-flask" aria-hidden="true"></i> เปิดหน้า Simulations
+  </button>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-industry text-cyan-600" aria-hidden="true"></i> ส่วนประกอบหลักของโรงไฟฟ้านิวเคลียร์
+</h3>
+<div class="overflow-x-auto rounded-xl border border-slate-200">
+  <table class="w-full text-sm text-left border-collapse" data-table="plant-parts">
+    <caption class="sr-only">ส่วนประกอบหลักของโรงไฟฟ้านิวเคลียร์และหน้าที่</caption>
+    <thead>
+      <tr class="bg-slate-900 text-white">
+        <th scope="col" class="p-3 font-bold">ส่วนประกอบ</th>
+        <th scope="col" class="p-3 font-bold">หน้าที่</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-200 bg-white">
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">เครื่องปฏิกรณ์นิวเคลียร์</th><td class="p-3">ควบคุมปฏิกิริยาลูกโซ่ และถ่ายโอนพลังงานให้น้ำ</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">ส่วนแลกเปลี่ยนความร้อนและผลิตไอน้ำ</th><td class="p-3">รับความร้อนจากเครื่องปฏิกรณ์ ทำให้น้ำกลายเป็นไอน้ำความร้อนและความดันสูง</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">ส่วนผลิตไฟฟ้า</th><td class="p-3">ไอน้ำหมุนกังหันที่มีเพลาต่อกับเครื่องกำเนิดไฟฟ้า</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">ส่วนระบายความร้อน</th><td class="p-3">ถ่ายโอนความร้อนจากไอน้ำให้น้ำเย็น แล้วระบายผ่านหอคอยระบายความร้อนหรือแหล่งน้ำใกล้เคียง</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="text-sm text-slate-700 leading-relaxed">ไอน้ำที่เย็นลงกลายเป็นน้ำแล้ววนกลับไปรับความร้อนใหม่ กระบวนการผลิตไฟฟ้าคล้ายโรงไฟฟ้าที่เผาเชื้อเพลิงซากดึกดำบรรพ์ ต่างกันที่แหล่งความร้อน ส่วนน้ำหรือไอน้ำจากส่วนระบายความร้อนอยู่ในระบบท่อที่แยกจากส่วนอื่น จึงไม่เป็นอันตราย</p>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-scale-balanced text-emerald-600" aria-hidden="true"></i> ข้อดีและข้อจำกัดของโรงไฟฟ้านิวเคลียร์
+</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 rounded-xl border border-slate-200 overflow-hidden">
+  <div class="bg-emerald-50 p-4 text-sm text-emerald-950 space-y-2">
+    <div class="font-bold text-emerald-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> ข้อดี</div>
+    <ul class="list-disc pl-5 space-y-1">
+      <li>ไม่มีการเผาเชื้อเพลิงซากดึกดำบรรพ์ จึงไม่ทำให้เกิดแก๊สเรือนกระจกจากการผลิตไฟฟ้า</li>
+      <li>ต้นทุนการผลิตต่ำเมื่อคิดในระยะยาว</li>
+      <li>ได้พลังงานต่อมวลเชื้อเพลิงมาก</li>
+      <li>ผลิตไฟฟ้าได้ต่อเนื่อง ช่วยสร้างความมั่นคงด้านพลังงาน</li>
+    </ul>
+  </div>
+  <div class="bg-rose-50 p-4 text-sm text-rose-950 space-y-2">
+    <div class="font-bold text-rose-700 flex items-center gap-1.5"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> ข้อจำกัด</div>
+    <ul class="list-disc pl-5 space-y-1">
+      <li>เกิดกากกัมมันตรังสีที่ต้องจัดเก็บอย่างรัดกุม</li>
+      <li>ถ้าเกิดอุบัติเหตุ ความเสียหายอาจรุนแรงและยาวนาน</li>
+      <li>เงินลงทุนช่วงเริ่มต้นสูง</li>
+    </ul>
+  </div>
+</div>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-4">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-lightbulb text-amber-500" aria-hidden="true"></i> ความรู้เพิ่มเติม
+</h3>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+<div class="rounded-xl border border-indigo-200 bg-indigo-50 p-4 space-y-1 min-w-0">
+  <div class="text-sm font-bold text-indigo-900 flex flex-wrap items-center gap-2">
+    เชื้อเพลิงและตัวหน่วง
+    <span class="text-xs font-semibold text-indigo-800 bg-white border border-indigo-200 px-2 py-0.5 rounded-full">เสริม</span>
+  </div>
+  <p class="text-sm text-slate-700 leading-relaxed">โรงไฟฟ้านิวเคลียร์ส่วนใหญ่ใช้เชื้อเพลิงที่มียูเรเนียม-235 หรือพลูโทเนียม-239 และใช้น้ำหรือน้ำมวลหนัก (D₂O) เป็นตัวหน่วงความเร็วนิวตรอน (moderator)</p>
+</div>
+<div class="rounded-xl border border-indigo-200 bg-indigo-50 p-4 space-y-1 min-w-0">
+  <div class="text-sm font-bold text-indigo-900 flex flex-wrap items-center gap-2">
+    แท่งควบคุม (control rod)
+    <span class="text-xs font-semibold text-indigo-800 bg-white border border-indigo-200 px-2 py-0.5 rounded-full">เสริม</span>
+  </div>
+  <p class="text-sm text-slate-700 leading-relaxed">ทำจากส่วนผสมของโบรอนและแคดเมียมซึ่งจับนิวตรอนได้ดี ใช้ควบคุมอัตราการเกิดปฏิกิริยาลูกโซ่</p>
+</div>
+<div class="rounded-xl border border-indigo-200 bg-indigo-50 p-4 space-y-1 min-w-0">
+  <div class="text-sm font-bold text-indigo-900 flex flex-wrap items-center gap-2">
+    เม็ดเชื้อเพลิงหนึ่งเม็ด
+    <span class="text-xs font-semibold text-indigo-800 bg-white border border-indigo-200 px-2 py-0.5 rounded-full">เสริม</span>
+  </div>
+  <p class="text-sm text-slate-700 leading-relaxed">เม็ดเชื้อเพลิงนิวเคลียร์ขนาดประมาณนิ้วก้อยให้พลังงานเทียบเท่าการเผาถ่านหินประมาณ 1 ตัน น้ำมันประมาณ 447 ลิตร แก๊สธรรมชาติ 481 ลูกบาศก์เมตร หรือไม้ 2.5 ตัน</p>
+</div>
+</div>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-gauge-high text-cyan-600" aria-hidden="true"></i> ลองคำนวณ: เกิดฟิชชันกี่ครั้งต่อวินาที
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed">เครื่องปฏิกรณ์ให้กำลัง 1000 W จากฟิชชันที่แต่ละครั้งมีมวลลดลง 0.025 u ต้องเกิดฟิชชันกี่ครั้งในหนึ่งวินาที (คำถามท้ายบทที่ 20 ข้อ 30)</p>
+<details class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800">
+  <summary class="cursor-pointer font-semibold text-blue-700">ดูแนวคำตอบ</summary>
+  <p class="mt-2 leading-relaxed">พลังงานต่อครั้ง \(E = (0.025)(931.494)\ \text{MeV} = 23.3\ \text{MeV} = 3.73 \times 10^{-12}\ \text{J}\) จำนวนครั้งต่อวินาที \(= \dfrac{1000\ \text{J/s}}{3.73 \times 10^{-12}\ \text{J}} \approx 2.68 \times 10^{14}\) ครั้งต่อวินาที</p>
+</details>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-circle-question text-rose-600" aria-hidden="true"></i> ความเข้าใจคลาดเคลื่อนที่พบบ่อย (PART B)
+</h3>
+<div class="space-y-3">
+  <div class="grid grid-cols-1 md:grid-cols-2 rounded-xl border border-slate-200 overflow-hidden">
+    <div class="bg-rose-50 p-4 text-sm text-rose-950 space-y-1">
+      <div class="font-bold text-rose-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> ความเข้าใจคลาดเคลื่อน</div>
+      <p>"ปฏิกิริยาลูกโซ่เกิดได้ทันทีเมื่อนิวตรอนพลังงานสูงจากฟิชชันพุ่งชนนิวเคลียสอื่น"</p>
+    </div>
+    <div class="bg-emerald-50 p-4 text-sm text-emerald-950 space-y-1">
+      <div class="font-bold text-emerald-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> แนวคิดที่ถูกต้อง</div>
+      <p>ต้องหน่วงนิวตรอนจากฟิชชันให้ช้าลงก่อน นิวตรอนพลังงานต่ำจึงจะทำให้เกิดฟิชชันครั้งต่อไปได้ดี</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-lightbulb text-amber-500" aria-hidden="true"></i> ชวนคิด
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed">ถ้าฟิชชันของนิวเคลียสชนิดหนึ่งปล่อยนิวตรอนเพียงครั้งละ 1 ตัว จะเกิดปฏิกิริยาลูกโซ่แบบเพิ่มจำนวนทวีคูณได้หรือไม่</p>
+<details class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800">
+  <summary class="cursor-pointer font-semibold text-blue-700">ดูแนวคำตอบ</summary>
+  <p class="mt-2 leading-relaxed">ไม่ได้ เพราะแต่ละครั้งมีนิวตรอนไปทำให้เกิดฟิชชันต่อได้อย่างมากหนึ่งครั้ง จึงเกิดต่อเนื่องได้แต่ไม่ทวีคูณ</p>
+</details>
+</div>
+
+<div class="rounded-2xl p-5 md:p-6 border border-indigo-300 bg-indigo-50 space-y-3">
+  <h3 class="text-base font-bold text-indigo-900 flex items-center gap-2">
+    <i class="fa-solid fa-link" aria-hidden="true"></i> จากการแยกสู่การรวม
+  </h3>
+  <p class="text-sm text-indigo-950 leading-relaxed">ฟิชชันให้พลังงานจากการแยกนิวเคลียสหนัก <strong>คำถามต่อไป:</strong> ถ้ารวมนิวเคลียสเบาเข้าด้วยกันจะได้พลังงานด้วยหรือไม่</p>
+  <button type="button" onclick="openLearnPart('part-c')"
+    class="px-4 py-2 bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-bold rounded-lg transition cursor-pointer inline-flex items-center gap-2">
+    ไปที่ PART C: ฟิวชัน <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+  </button>
+</div>
+</div>
+
+      <!-- PART C -->
+<div id="learn-tab-part-c" role="tabpanel" aria-labelledby="btn-tab-part-c" tabindex="0" class="hidden space-y-6">
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-lg font-bold text-cyan-700 flex items-center gap-2">
+  <i class="fa-solid fa-sun" aria-hidden="true"></i> PART C · 20.3.2 ฟิวชัน
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed">พ.ศ. 2463 อาร์เทอร์ เอดดิงตัน ทราบผลการทดลองที่พบว่ามวลรวมของไฮโดรเจน 4 อะตอมมากกว่ามวลของฮีเลียม 1 อะตอม จึงเสนอว่าพลังงานของดวงอาทิตย์และดาวฤกษ์น่าจะมาจากการที่นิวเคลียสของธาตุเบารวมกันเป็นนิวเคลียสที่มีมวลมากกว่า พร้อมปล่อยพลังงาน ปฏิกิริยานี้เรียกว่า <strong>ฟิวชัน</strong> (fusion)</p>
+<p class="text-sm text-slate-700 leading-relaxed">พ.ศ. 2477 มาร์ก โอลิแฟน ซึ่งทำวิจัยร่วมกับรัทเทอร์ฟอร์ด ใช้เครื่องเร่งอนุภาคทำให้นิวเคลียสของดิวเทอเรียมชนกัน เป็นการพิสูจน์ครั้งแรกว่าฟิวชันเกิดขึ้นได้จริง และยังค้นพบทริเทียมซึ่งเป็นไอโซโทปใหม่ของไฮโดรเจน (หนังสือเรียนระบุ พ.ศ. 2475 ส่วนบทความในวารสาร Nature ตีพิมพ์ พ.ศ. 2477)</p>
+<div class="sim-formula-box rounded-2xl p-4 md:p-5 space-y-3">
+  <div class="sim-formula-title">ฟิวชันของดิวเทอเรียมสองนิวเคลียสเกิดได้สองแบบ</div>
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+    <div class="sim-formula-item">
+      <div class="sim-formula-label">ได้ฮีเลียม-3 (ประมาณ 3.27 MeV)</div>
+      <div class="sim-formula-math">\( {}^{2}_{1}\text{H} + {}^{2}_{1}\text{H} \rightarrow {}^{3}_{2}\text{He} + {}^{1}_{0}\text{n} \)</div>
+    </div>
+    <div class="sim-formula-item">
+      <div class="sim-formula-label">ได้ทริเทียม (ประมาณ 4.03 MeV)</div>
+      <div class="sim-formula-math">\( {}^{2}_{1}\text{H} + {}^{2}_{1}\text{H} \rightarrow {}^{3}_{1}\text{H} + {}^{1}_{1}\text{H} \)</div>
+    </div>
+  </div>
+</div>
+<p class="text-sm text-slate-700 leading-relaxed">พ.ศ. 2482 ฮันส์ เบเทอ พัฒนาทฤษฎีฟิวชันแบบต่อเนื่องในดาวฤกษ์โดยมีไฮโดรเจนเป็นนิวเคลียสตั้งต้น ซึ่งสอดคล้องกับการสังเกตทางดาราศาสตร์ และเป็นพื้นฐานของการศึกษาวิวัฒนาการของดาวฤกษ์จนถึงปัจจุบัน</p>
+<p class="text-sm text-slate-700 leading-relaxed">ฟิวชันเป็นเช่นเดียวกับฟิชชัน คือมวลรวมหลังปฏิกิริยาน้อยกว่าก่อนปฏิกิริยา และพลังงานที่ได้คำนวณจาก \(E = (\Delta m)c^2\)</p>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-calculator text-blue-600" aria-hidden="true"></i> ตัวอย่างคำนวณ
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed">ตัวอย่าง 20.11 จากหนังสือเรียน หน้า 173</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+  <div data-worked-example="fusion-dt" data-example-label="ตัวอย่าง 20.11"
+    class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3 min-w-0"></div>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-code-compare text-cyan-600" aria-hidden="true"></i> เทียบฟิชชันกับฟิวชัน
+</h3>
+<div class="overflow-x-auto rounded-xl border border-slate-200">
+  <table class="w-full text-sm text-left border-collapse" data-table="fission-fusion">
+    <caption class="sr-only">การเปรียบเทียบฟิชชันกับฟิวชัน</caption>
+    <thead>
+      <tr class="bg-slate-900 text-white">
+        <th scope="col" class="p-3 font-bold">ประเด็น</th>
+        <th scope="col" class="p-3 font-bold">ฟิชชัน</th>
+        <th scope="col" class="p-3 font-bold">ฟิวชัน</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-200 bg-white">
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">การเปลี่ยนแปลง</th><td class="p-3">นิวเคลียสหนักแยกเป็นนิวเคลียสที่เล็กลง</td><td class="p-3">นิวเคลียสเบารวมกันเป็นนิวเคลียสที่มีมวลมากกว่า</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">มวลรวมหลังปฏิกิริยา</th><td class="p-3">น้อยกว่าก่อนปฏิกิริยา</td><td class="p-3">น้อยกว่าก่อนปฏิกิริยา</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">พลังงานต่อปฏิกิริยา (ตัวอย่าง)</th><td class="p-3">ประมาณ 173 MeV (ตัวอย่าง 20.10)</td><td class="p-3">ประมาณ 17.6 MeV (ตัวอย่าง 20.11)</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">พลังงานต่อมวลตั้งต้น</th><td class="p-3">ประมาณ 0.73 MeV ต่อ u</td><td class="p-3">ประมาณ 3.50 MeV ต่อ u</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">การใช้ผลิตไฟฟ้า</th><td class="p-3">ใช้ในโรงไฟฟ้านิวเคลียร์แล้ว</td><td class="p-3">ยังอยู่ระหว่างการวิจัย</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="text-sm text-slate-700 leading-relaxed">จากตัวอย่างสองข้อนี้ ฟิวชันให้พลังงานต่อมวลมากกว่าฟิชชันประมาณ 4.8 เท่า แม้พลังงานต่อปฏิกิริยาจะน้อยกว่า และฟิวชันบางปฏิกิริยาก็ให้พลังงานต่อมวลน้อยกว่าฟิชชัน</p>
+<p class="text-sm text-slate-700 leading-relaxed">จุดเด่นของฟิวชันคือวัตถุดิบหาได้จากส่วนประกอบของน้ำซึ่งมีมากบนโลก ไม่มีการเผาไหม้ จึงไม่ปล่อยแก๊สคาร์บอนไดออกไซด์ และไม่มีกากจากการแยกนิวเคลียสหนักแบบฟิชชัน แต่นิวตรอนพลังงานสูงจากฟิวชันทำให้วัสดุโครงสร้างของเครื่องปฏิกรณ์กลายเป็นสารกัมมันตรังสีได้ จึงยังต้องจัดการอย่างปลอดภัย</p>
+<p class="text-sm text-slate-700 leading-relaxed">ข้อจำกัดคือต้องสร้างอุณหภูมิหลายล้านองศาเซลเซียสและความดันมหาศาล เพื่อให้นิวเคลียสเข้าใกล้กันจนเกิดฟิวชันได้ ค่าใช้จ่ายยังสูงมากเมื่อเทียบกับพลังงานสุทธิที่ได้</p>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-4">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-lightbulb text-amber-500" aria-hidden="true"></i> ความรู้เพิ่มเติม
+</h3>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+<div class="rounded-xl border border-indigo-200 bg-indigo-50 p-4 space-y-1 min-w-0">
+  <div class="text-sm font-bold text-indigo-900 flex flex-wrap items-center gap-2">
+    อาร์เทอร์ เอดดิงตัน (พ.ศ. 2425–2487)
+    <span class="text-xs font-semibold text-indigo-800 bg-white border border-indigo-200 px-2 py-0.5 rounded-full">เสริม</span>
+  </div>
+  <p class="text-sm text-slate-700 leading-relaxed">นักฟิสิกส์และนักดาราศาสตร์ชาวอังกฤษ ผู้วางรากฐานการศึกษาโครงสร้างและวิวัฒนาการของดาวฤกษ์</p>
+</div>
+<div class="rounded-xl border border-indigo-200 bg-indigo-50 p-4 space-y-1 min-w-0">
+  <div class="text-sm font-bold text-indigo-900 flex flex-wrap items-center gap-2">
+    ฮันส์ เบเทอ (พ.ศ. 2449–2548)
+    <span class="text-xs font-semibold text-indigo-800 bg-white border border-indigo-200 px-2 py-0.5 rounded-full">เสริม</span>
+  </div>
+  <p class="text-sm text-slate-700 leading-relaxed">ได้รับรางวัลโนเบลสาขาฟิสิกส์ พ.ศ. 2510 จากผลงานเรื่องปฏิกิริยานิวเคลียร์ที่ให้พลังงานในดาวฤกษ์</p>
+</div>
+<div class="rounded-xl border border-indigo-200 bg-indigo-50 p-4 space-y-1 min-w-0">
+  <div class="text-sm font-bold text-indigo-900 flex flex-wrap items-center gap-2">
+    โครงการอีเทอร์ (ITER)
+    <span class="text-xs font-semibold text-indigo-800 bg-white border border-indigo-200 px-2 py-0.5 rounded-full">เสริม</span>
+  </div>
+  <p class="text-sm text-slate-700 leading-relaxed">ความร่วมมือหลายประเทศเพื่อพัฒนาต้นแบบเครื่องปฏิกรณ์ฟิวชัน ใช้สนามแม่เหล็กกักแก๊สของดิวเทอรอนและทริทอนกว่า 840 ลูกบาศก์เมตร ที่อุณหภูมิสูงกว่า 150 ล้านองศาเซลเซียส หนังสือเรียนระบุว่าจะเริ่มเดินเครื่อง พ.ศ. 2568 แต่แผนที่องค์การ ITER แถลงเมื่อกรกฎาคม พ.ศ. 2567 เลื่อนการเริ่มเดินเครื่องเพื่อวิจัยเป็น พ.ศ. 2577 และเริ่มใช้ดิวเทอเรียมกับทริเทียม พ.ศ. 2582</p>
+</div>
+<div class="rounded-xl border border-indigo-200 bg-indigo-50 p-4 space-y-1 min-w-0">
+  <div class="text-sm font-bold text-indigo-900 flex flex-wrap items-center gap-2">
+    ประเทศไทยกับ ITER
+    <span class="text-xs font-semibold text-indigo-800 bg-white border border-indigo-200 px-2 py-0.5 rounded-full">เสริม</span>
+  </div>
+  <p class="text-sm text-slate-700 leading-relaxed">สถาบันเทคโนโลยีนิวเคลียร์แห่งชาติ (สทน.) ทำบันทึกความเข้าใจกับโครงการอีเทอร์เพื่อส่งนักวิทยาศาสตร์ไทยไปฝึกอบรมและดูงาน</p>
+</div>
+</div>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-circle-question text-rose-600" aria-hidden="true"></i> ความเข้าใจคลาดเคลื่อนที่พบบ่อย (PART C)
+</h3>
+<div class="space-y-3">
+  <div class="grid grid-cols-1 md:grid-cols-2 rounded-xl border border-slate-200 overflow-hidden">
+    <div class="bg-rose-50 p-4 text-sm text-rose-950 space-y-1">
+      <div class="font-bold text-rose-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> ความเข้าใจคลาดเคลื่อน</div>
+      <p>"ฟิวชันไม่เกี่ยวข้องกับธาตุหรือไอโซโทปกัมมันตรังสี"</p>
+    </div>
+    <div class="bg-emerald-50 p-4 text-sm text-emerald-950 space-y-1">
+      <div class="font-bold text-emerald-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> แนวคิดที่ถูกต้อง</div>
+      <p>ฟิวชันบางปฏิกิริยาใช้หรือให้ไอโซโทปกัมมันตรังสี เช่น ฟิวชันของดิวเทอรอนกับทริทอน ซึ่งทริเทียมเป็นไอโซโทปกัมมันตรังสี</p>
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 rounded-xl border border-slate-200 overflow-hidden">
+    <div class="bg-rose-50 p-4 text-sm text-rose-950 space-y-1">
+      <div class="font-bold text-rose-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> ความเข้าใจคลาดเคลื่อน</div>
+      <p>"มวลรวมหลังฟิวชันมากกว่าก่อนฟิวชัน"</p>
+    </div>
+    <div class="bg-emerald-50 p-4 text-sm text-emerald-950 space-y-1">
+      <div class="font-bold text-emerald-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> แนวคิดที่ถูกต้อง</div>
+      <p>มวลรวมหลังฟิวชันน้อยกว่าก่อนฟิวชัน เพราะมีการปลดปล่อยพลังงาน</p>
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 rounded-xl border border-slate-200 overflow-hidden">
+    <div class="bg-rose-50 p-4 text-sm text-rose-950 space-y-1">
+      <div class="font-bold text-rose-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> ความเข้าใจคลาดเคลื่อน</div>
+      <p>"ฟิวชันให้พลังงานมากกว่าฟิชชันเสมอ"</p>
+    </div>
+    <div class="bg-emerald-50 p-4 text-sm text-emerald-950 space-y-1">
+      <div class="font-bold text-emerald-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> แนวคิดที่ถูกต้อง</div>
+      <p>ต้องระบุว่าเทียบแบบใด ในตัวอย่างนี้ฟิวชันให้พลังงาน<strong>ต่อมวล</strong>มากกว่า แต่ให้พลังงานต่อปฏิกิริยาน้อยกว่า และบางปฏิกิริยาให้พลังงานต่อมวลน้อยกว่าฟิชชัน</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-lightbulb text-amber-500" aria-hidden="true"></i> ชวนคิด
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed">การที่ดวงอาทิตย์ปลดปล่อยพลังงานออกมาตลอดเวลาส่งผลต่อมวลของดวงอาทิตย์อย่างไร</p>
+<details class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800">
+  <summary class="cursor-pointer font-semibold text-blue-700">ดูแนวคำตอบ</summary>
+  <p class="mt-2 leading-relaxed">มวลของดวงอาทิตย์ลดลงเรื่อย ๆ เพราะมวลส่วนหนึ่งเปลี่ยนเป็นพลังงานที่แผ่ออกมา</p>
+</details>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-clipboard-question text-blue-600" aria-hidden="true"></i> แบบฝึกหัด 20.3
+</h3>
+<ol class="space-y-3">
+  <li class="space-y-2">
+    <p class="text-sm text-slate-800 leading-relaxed"><strong>1.</strong> จงหาพลังงานจากปฏิกิริยา \({}^{14}_{7}\text{N} + {}^{2}_{1}\text{H} \rightarrow {}^{15}_{7}\text{N} + {}^{1}_{1}\text{H}\) (มวลอะตอม N-14 = 14.003074 u, H-2 = 2.014102 u, N-15 = 15.000109 u, H-1 = 1.007825 u)</p>
+    <details class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800">
+  <summary class="cursor-pointer font-semibold text-blue-700">ดูแนวคำตอบ</summary>
+  <p class="mt-2 leading-relaxed">\(\Delta m = 0.009242\ \text{u}\) ได้ \(E \approx 8.61\ \text{MeV}\)</p>
+</details>
+  </li>
+  <li class="space-y-2">
+    <p class="text-sm text-slate-800 leading-relaxed"><strong>2.</strong> ฟิชชัน \({}^{235}_{92}\text{U} + {}^{1}_{0}\text{n} \rightarrow {}^{140}_{54}\text{Xe} + {}^{94}_{38}\text{Sr} + 2\,{}^{1}_{0}\text{n}\) ให้พลังงาน 200 MeV จงหาพลังงานจากยูเรเนียม-235 มวล 1 กรัม (มวลอะตอม 235.043930 u)</p>
+    <details class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800">
+  <summary class="cursor-pointer font-semibold text-blue-700">ดูแนวคำตอบ</summary>
+  <p class="mt-2 leading-relaxed">\(N = \dfrac{(1)(6.02214 \times 10^{23})}{235.04393} = 2.56 \times 10^{21}\) นิวเคลียส ได้ \(E = N(200\ \text{MeV}) \approx 5.12 \times 10^{23}\ \text{MeV}\)</p>
+</details>
+  </li>
+  <li class="space-y-2">
+    <p class="text-sm text-slate-800 leading-relaxed"><strong>3.</strong> จงหาพลังงานจากฟิวชัน \({}^{20}_{10}\text{Ne} + {}^{20}_{10}\text{Ne} \rightarrow {}^{40}_{20}\text{Ca}\) (มวลอะตอม Ne-20 = 19.992440 u, Ca-40 = 39.962591 u)</p>
+    <details class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800">
+  <summary class="cursor-pointer font-semibold text-blue-700">ดูแนวคำตอบ</summary>
+  <p class="mt-2 leading-relaxed">\(\Delta m = 2(19.992440) - 39.962591 = 0.022289\ \text{u}\) ได้ \(E \approx 20.76\ \text{MeV}\) (ใช้มวลจากหนังสือเรียนได้ 20.75 MeV)</p>
+</details>
+  </li>
+  <li class="space-y-2">
+    <p class="text-sm text-slate-800 leading-relaxed"><strong>4.</strong> จงหาพลังงานจาก \(4\,{}^{1}_{1}\text{H} \rightarrow {}^{4}_{2}\text{He} + 2\,{}^{0}_{+1}\text{e} + 2\nu_e\) (มวลอะตอม H-1 = 1.007825 u, He-4 = 4.002603 u, โพซิตรอน 0.000549 u มวลนิวทริโนน้อยมาก)</p>
+    <details class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800">
+  <summary class="cursor-pointer font-semibold text-blue-700">ดูแนวคำตอบ</summary>
+  <p class="mt-2 leading-relaxed">มวลอะตอมรวมอิเล็กตรอนไว้แล้ว: H 4 อะตอมมีอิเล็กตรอน 4 ตัว แต่ He มี 2 ตัว จึงเหลืออิเล็กตรอนอีก 2 ตัวฝั่งผลิตภัณฑ์ \(\Delta m = 4(1.007825) - 4.002603 - 4(0.000549) = 0.026501\ \text{u}\) ได้ \(E \approx 24.69\ \text{MeV}\) (ยังไม่รวมพลังงานเมื่อโพซิตรอนประลัยกับอิเล็กตรอน)</p>
+</details>
+  </li>
+  <li class="space-y-2">
+    <p class="text-sm text-slate-800 leading-relaxed"><strong>5.</strong> เชื้อเพลิงมียูเรเนียม-235 มวล 100 มิลลิกรัม <strong>เกิดฟิชชันไป 0.20%</strong> ฟิชชันหนึ่งนิวเคลียสให้พลังงาน 200 MeV ก. พลังงานที่ได้มีค่าเท่าใด ข. ต้องเผาน้ำมันเตากี่กิโลกรัมจึงได้ความร้อนเท่ากัน (หนังสือเรียนกำหนดให้น้ำมันเตา 1 ตันให้ความร้อน \(8.4 \times 10^{9}\ \text{J}\)) <span class="text-xs text-slate-600">ปรับข้อความจากหนังสือเรียนซึ่งเขียนว่ามวลหายไป 0.20% เพราะฟิชชันทำให้มวลลดลงได้เพียงประมาณ 0.1%</span></p>
+    <details class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800">
+  <summary class="cursor-pointer font-semibold text-blue-700">ดูแนวคำตอบ</summary>
+  <p class="mt-2 leading-relaxed">ก. ยูเรเนียมที่เกิดฟิชชัน 0.20 mg คือ \(5.12 \times 10^{17}\) นิวเคลียส ได้ \(E \approx 1.64 \times 10^{7}\ \text{J}\) ข. น้ำมันเตาประมาณ \(1.95\ \text{kg}\) ตามค่าที่หนังสือกำหนด ค่าจริงของน้ำมันเตาประมาณ \(4.04 \times 10^{10}\ \text{J}\) ต่อตัน จึงใช้เพียงประมาณ \(0.41\ \text{kg}\)</p>
+</details>
+  </li>
+</ol>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-clipboard-question text-blue-600" aria-hidden="true"></i> คำถามตรวจสอบความเข้าใจ 20.3
+</h3>
+<ol class="space-y-3">
+  <li class="space-y-2">
+    <p class="text-sm text-slate-800 leading-relaxed"><strong>1.</strong> จงให้ความหมายของปฏิกิริยานิวเคลียร์</p>
+    <details class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800">
+  <summary class="cursor-pointer font-semibold text-blue-700">ดูแนวคำตอบ</summary>
+  <p class="mt-2 leading-relaxed">กระบวนการที่นิวเคลียสมีการเปลี่ยนแปลงองค์ประกอบภายในเมื่อได้รับการกระตุ้น</p>
+</details>
+  </li>
+  <li class="space-y-2">
+    <p class="text-sm text-slate-800 leading-relaxed"><strong>2.</strong> ในการเกิดฟิชชัน นิวเคลียสมีการเปลี่ยนแปลงอย่างไร</p>
+    <details class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800">
+  <summary class="cursor-pointer font-semibold text-blue-700">ดูแนวคำตอบ</summary>
+  <p class="mt-2 leading-relaxed">นิวเคลียสหนักจับนิวตรอน แล้วแยกออกเป็นนิวเคลียสที่มีมวลน้อยกว่า พร้อมปล่อยนิวตรอนและพลังงาน</p>
+</details>
+  </li>
+  <li class="space-y-2">
+    <p class="text-sm text-slate-800 leading-relaxed"><strong>3.</strong> นิวเคลียสที่เกิดฟิวชันมีการเปลี่ยนแปลงอย่างไร</p>
+    <details class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800">
+  <summary class="cursor-pointer font-semibold text-blue-700">ดูแนวคำตอบ</summary>
+  <p class="mt-2 leading-relaxed">นิวเคลียสของธาตุเบารวมกันเป็นนิวเคลียสที่มีมวลมากกว่า พร้อมปล่อยพลังงาน</p>
+</details>
+  </li>
+  <li class="space-y-2">
+    <p class="text-sm text-slate-800 leading-relaxed"><strong>4.</strong> พลังงานนิวเคลียร์จากฟิชชันและฟิวชันมาจากอะไร</p>
+    <details class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800">
+  <summary class="cursor-pointer font-semibold text-blue-700">ดูแนวคำตอบ</summary>
+  <p class="mt-2 leading-relaxed">มาจากมวลที่ลดลงหลังปฏิกิริยา ตามความสัมพันธ์ \(E = (\Delta m)c^2\)</p>
+</details>
+  </li>
+  <li class="space-y-2">
+    <p class="text-sm text-slate-800 leading-relaxed"><strong>5.</strong> จงยกตัวอย่างธาตุหรือไอโซโทปที่ทำให้เกิดฟิวชันได้ 3 ชนิด</p>
+    <details class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800">
+  <summary class="cursor-pointer font-semibold text-blue-700">ดูแนวคำตอบ</summary>
+  <p class="mt-2 leading-relaxed">ไฮโดรเจน ดิวเทอเรียม และทริเทียม</p>
+</details>
+  </li>
+  <li class="space-y-2">
+    <p class="text-sm text-slate-800 leading-relaxed"><strong>6.</strong> เครื่องปฏิกรณ์นิวเคลียร์ช่วยให้นำพลังงานจากฟิชชันมาผลิตไฟฟ้าได้อย่างไร <span class="text-xs text-slate-600">(หนังสือเรียนพิมพ์ว่า "ฟิวชัน" แต่เครื่องปฏิกรณ์ที่ใช้งานจริงใช้ฟิชชัน)</span></p>
+    <details class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800">
+  <summary class="cursor-pointer font-semibold text-blue-700">ดูแนวคำตอบ</summary>
+  <p class="mt-2 leading-relaxed">ควบคุมปฏิกิริยาลูกโซ่ให้เกิดในอัตราที่พอเหมาะ แล้วถ่ายโอนพลังงานให้น้ำจนเป็นไอน้ำ นำไปหมุนกังหันและเครื่องกำเนิดไฟฟ้า</p>
+</details>
+  </li>
+</ol>
+</div>
+
+<div class="rounded-2xl p-5 md:p-6 border border-indigo-300 bg-indigo-50 space-y-3">
+  <h3 class="text-base font-bold text-indigo-900 flex items-center gap-2">
+    <i class="fa-solid fa-link" aria-hidden="true"></i> ปิดหัวข้อ 20.3
+  </h3>
+  <p class="text-sm text-indigo-950 leading-relaxed">ปฏิกิริยานิวเคลียร์ให้ทั้งพลังงานและไอโซโทปกัมมันตรังสี <strong>คำถามต่อไป:</strong> เรานำรังสีไปใช้ประโยชน์อะไรได้บ้าง</p>
+  <button type="button" onclick="openLearnPart('part-d')"
+    class="px-4 py-2 bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-bold rounded-lg transition cursor-pointer inline-flex items-center gap-2">
+    ไปที่ PART D: ประโยชน์ของรังสี <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+  </button>
+</div>
+</div>
+
+      <!-- PART D -->
+<div id="learn-tab-part-d" role="tabpanel" aria-labelledby="btn-tab-part-d" tabindex="0" class="hidden space-y-6">
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-lg font-bold text-cyan-700 flex items-center gap-2">
+  <i class="fa-solid fa-hand-holding-medical" aria-hidden="true"></i> PART D · 20.4.1 การนำรังสีไปใช้ประโยชน์
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed">รังสีจากธาตุและไอโซโทปกัมมันตรังสีทะลุผ่านวัสดุได้ บางชนิดเบนในสนามแม่เหล็ก และทำให้สารที่เคลื่อนที่ผ่านแตกตัวเป็นไอออน สมบัติเหล่านี้นำไปใช้ประโยชน์ได้หลายด้าน</p>
+<div class="overflow-x-auto rounded-xl border border-slate-200">
+  <table class="w-full text-sm text-left border-collapse" data-table="uses">
+    <caption class="sr-only">ตัวอย่างการใช้ประโยชน์จากรังสีห้าด้าน</caption>
+    <thead>
+      <tr class="bg-slate-900 text-white">
+        <th scope="col" class="p-3 font-bold">ด้าน</th>
+        <th scope="col" class="p-3 font-bold">ไอโซโทปหรือรังสี</th>
+        <th scope="col" class="p-3 font-bold">ใช้ทำอะไร</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-200 bg-white">
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">การแพทย์</th><td class="p-3">โคบอลต์-60 (แกมมา), โซเดียม-24 (แกมมา)</td><td class="p-3">รักษามะเร็ง ติดตามการหมุนเวียนของเลือด</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">โบราณคดีและธรณีวิทยา</th><td class="p-3">คาร์บอน-14</td><td class="p-3">หาอายุของซากสิ่งมีชีวิตและวัตถุที่มีส่วนของสิ่งมีชีวิต</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">อุตสาหกรรม</th><td class="p-3">แกมมา, นิวตรอน</td><td class="p-3">ทำให้ยางและพลาสติกแข็งแรงขึ้น เปลี่ยนสีอัญมณี</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">เกษตรกรรม</th><td class="p-3">ฟอสฟอรัส-32 (บีตา), แกมมา</td><td class="p-3">ศึกษาการดูดซึมปุ๋ย ปรับปรุงพันธุ์พืช</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">ความปลอดภัย</th><td class="p-3">อเมริเซียม-241 (แอลฟา)</td><td class="p-3">อุปกรณ์ตรวจจับควัน</td></tr>
+    </tbody>
+  </table>
+</div>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-user-doctor text-rose-600" aria-hidden="true"></i> ด้านการแพทย์
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed">รังสีทำลายเซลล์มะเร็งซึ่งแบ่งตัวเร็วได้ดีกว่าเซลล์ปกติ จึงใช้รังสีแกมมาจากโคบอลต์-60 ฉายรักษามะเร็ง</p>
+<p class="text-sm text-slate-700 leading-relaxed">ฉีดสารละลายเกลือโซเดียมคลอไรด์ที่มีโซเดียม-24 เข้าหลอดเลือด แล้ววัดรังสีแกมมาตามส่วนต่าง ๆ ของร่างกาย ถ้าบริเวณใดพบรังสีน้อยกว่าปกติ แสดงว่าเลือดอาจไหลเวียนไม่สะดวกหรือมีการอุดตัน</p>
+<div class="rounded-xl border border-indigo-200 bg-indigo-50 p-4 space-y-1 min-w-0">
+  <div class="text-sm font-bold text-indigo-900 flex flex-wrap items-center gap-2">
+    สาขาที่เกี่ยวข้อง
+    <span class="text-xs font-semibold text-indigo-800 bg-white border border-indigo-200 px-2 py-0.5 rounded-full">เสริม</span>
+  </div>
+  <p class="text-sm text-slate-700 leading-relaxed">เวชศาสตร์นิวเคลียร์ใช้ธาตุหรือไอโซโทปกัมมันตรังสีตรวจและรักษาโรค รังสีวิทยาใช้รังสีสร้างภาพอวัยวะภายใน และฟิสิกส์การแพทย์ประยุกต์ฟิสิกส์ด้านรังสีในการตรวจรักษา</p>
+</div>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-hourglass-half text-amber-600" aria-hidden="true"></i> ด้านโบราณคดีและธรณีวิทยา: หาอายุจากคาร์บอน-14
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed">นิวตรอนในรังสีคอสมิกชนไนโตรเจนในบรรยากาศ เกิดคาร์บอน-14 ซึ่งสิ่งมีชีวิตรับเข้าร่างกายพร้อมคาร์บอน-12 ขณะมีชีวิต อัตราส่วนคาร์บอน-14 ต่อคาร์บอน-12 จึงค่อนข้างคงตัว (ประมาณ 1.3 × 10⁻¹²) เมื่อตายแล้วไม่ได้รับคาร์บอนเพิ่ม แต่คาร์บอน-14 ยังสลายให้บีตาลบ อัตราส่วนจึงลดลงเรื่อย ๆ และใช้บอกอายุได้</p>
+<div class="sim-formula-box rounded-2xl p-4 md:p-5 space-y-3">
+  <div class="sim-formula-title">การเกิด การสลาย และอายุ (คาร์บอน-14 มีครึ่งชีวิต 5730 ปี)</div>
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+    <div class="sim-formula-item">
+      <div class="sim-formula-label">การเกิดในบรรยากาศ</div>
+      <div class="sim-formula-math">\( {}^{1}_{0}\text{n} + {}^{14}_{7}\text{N} \rightarrow {}^{14}_{6}\text{C} + {}^{1}_{1}\text{H} \)</div>
+    </div>
+    <div class="sim-formula-item">
+      <div class="sim-formula-label">การสลายให้บีตาลบ</div>
+      <div class="sim-formula-math">\( {}^{14}_{6}\text{C} \rightarrow {}^{14}_{7}\text{N} + {}^{0}_{-1}\text{e} + \overline{\nu}_e \)</div>
+    </div>
+    <div class="sim-formula-item">
+      <div class="sim-formula-label">กัมมันตภาพที่เหลือ</div>
+      <div class="sim-formula-math">\( A = A_0 e^{-\lambda t} \)</div>
+    </div>
+    <div class="sim-formula-item">
+      <div class="sim-formula-label">อายุของซาก</div>
+      <div class="sim-formula-math-accent">\( t = \dfrac{T_{\frac{1}{2}}}{0.693}\ln\dfrac{A_0}{A} \)</div>
+    </div>
+  </div>
+</div>
+<p class="text-sm text-slate-700 leading-relaxed">วิธีนี้ใช้ได้กับซากสิ่งมีชีวิตหรือวัตถุที่มีส่วนของสิ่งมีชีวิต และมีอายุไม่เกินประมาณ 50 000 ปี (หนังสือเรียนระบุ 70 000 ปี ส่วนเส้นปรับเทียบคาร์บอน-14 สากล IntCal20 ครอบคลุมถึงประมาณ 55 000 ปี) การหาอายุของหินใช้ไอโซโทปที่มีครึ่งชีวิตยาวกว่า เช่น โพแทสเซียมหรือรูบิเดียม</p>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-calculator text-blue-600" aria-hidden="true"></i> ตัวอย่างคำนวณ
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed">ตัวอย่างการหาอายุ 3 ข้อจากคู่มือครู ตัวอย่างแรกคำนวณจำนวนคาร์บอน-14 จากมวลคาร์บอนก่อน</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+  <div data-worked-example="c14-bone" data-example-label="ตัวอย่างหาอายุ 1"
+    class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3 min-w-0"></div>
+  <div data-worked-example="c14-ship" data-example-label="ตัวอย่างหาอายุ 2"
+    class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3 min-w-0"></div>
+  <div data-worked-example="c14-wood" data-example-label="ตัวอย่างหาอายุ 3"
+    class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3 min-w-0"></div>
+</div>
+
+<div class="rounded-xl border border-cyan-200 bg-cyan-50 p-3 text-sm text-slate-700 flex items-center justify-between gap-3 flex-wrap"
+  data-availability="available" data-link="sim03">
+  <span class="flex items-center gap-2">
+    <i class="fa-solid fa-diagram-project text-cyan-700" aria-hidden="true"></i>
+    <span>SIM03 หาอายุด้วยคาร์บอน-14: กรอกร้อยละที่เหลือหรือเลื่อนเวลา แล้วอ่านอายุจากกราฟ</span>
+  </span>
+  <button type="button" onclick="openSimulation('sim03')"
+    class="min-h-[44px] px-4 py-2 bg-cyan-600 hover:bg-cyan-700 text-white text-sm font-bold rounded-lg transition cursor-pointer flex items-center gap-1.5">
+    <i class="fa-solid fa-flask" aria-hidden="true"></i> เปิดหน้า Simulations
+  </button>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-gem text-cyan-600" aria-hidden="true"></i> ด้านอุตสาหกรรม
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed"><strong>ยางและพลาสติก:</strong> รังสีแกมมาทำให้เกิดพันธะเชื่อมขวางระหว่างสายพอลิเมอร์ กลายเป็นพอลิเมอร์แบบร่างแห ทนแรงดึง การฉีกขาด ความร้อน และความชื้นได้ดีขึ้น</p>
+<p class="text-sm text-slate-700 leading-relaxed"><strong>อัญมณี:</strong> รังสีพลังงานสูงทำให้อิเล็กตรอนในผลึกเปลี่ยนตำแหน่ง สีและความแวววาวจึงเปลี่ยน เช่น ฉายนิวตรอนให้โทแพซใสจนเป็นสีฟ้าเข้ม และฉายแกมมาให้ทัวร์มาลีนสีชมพูอ่อนจนเป็นสีแดงหรือชมพูเข้ม</p>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-seedling text-emerald-600" aria-hidden="true"></i> ด้านเกษตรกรรม
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed"><strong>ศึกษาการดูดซึมปุ๋ยด้วยฟอสฟอรัส-32 ซึ่งสลายให้บีตา</strong></p>
+<ol class="list-decimal pl-5 space-y-1.5 text-sm text-slate-700 leading-relaxed">
+  <li>ใส่ปุ๋ยที่มีฟอสฟอรัส-32 ลงในดินใกล้ต้นไม้</li>
+  <li>รากดูดซึมฟอสฟอรัส-32 แล้วส่งไปที่ลำต้นและใบ</li>
+  <li>วัดปริมาณรังสีที่ใบ เพื่อหาอัตราการดูดซึมปุ๋ย และรู้ว่าพืชแต่ละช่วงอายุต้องการปุ๋ยแบบใดเท่าใด</li>
+</ol>
+<p class="text-sm text-slate-700 leading-relaxed"><strong>ปรับปรุงพันธุ์พืช:</strong> ฉายรังสีให้เหง้าหรือหน่อ รังสีทะลุเนื้อเยื่อไปเปลี่ยนแปลงระดับยีน ชักนำให้เกิดมิวเทชัน จึงต้องคัดเลือกต้นที่ดี เช่น พุทธรักษาที่ฉายรังสีแกมมาแล้วสีและรูปทรงดอกเปลี่ยนไป</p>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-bell text-amber-500" aria-hidden="true"></i> ด้านความปลอดภัย: อุปกรณ์ตรวจจับควัน
+</h3>
+<ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700 leading-relaxed">
+  <li><strong>สภาวะปกติ:</strong> อนุภาคแอลฟาจากอเมริเซียม-241 ทำให้อากาศในกล่องแตกตัวเป็นไอออน จึงมีกระแสไฟฟ้าระหว่างขั้วไฟฟ้าสองขั้ว</li>
+  <li><strong>เมื่อมีควัน:</strong> อนุภาคควันจับกับไอออนเป็นอนุภาคที่หนักและเคลื่อนที่ช้า กระแสไฟฟ้าจึงลดลง</li>
+  <li><strong>ผล:</strong> ระบบอิเล็กทรอนิกส์ตรวจพบกระแสที่ลดลงและส่งสัญญาณเตือน</li>
+</ul>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-circle-question text-rose-600" aria-hidden="true"></i> ความเข้าใจคลาดเคลื่อนที่พบบ่อย (PART D)
+</h3>
+<div class="space-y-3">
+  <div class="grid grid-cols-1 md:grid-cols-2 rounded-xl border border-slate-200 overflow-hidden">
+    <div class="bg-rose-50 p-4 text-sm text-rose-950 space-y-1">
+      <div class="font-bold text-rose-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> ความเข้าใจคลาดเคลื่อน</div>
+      <p>"คาร์บอน-14 ใช้หาอายุได้กับวัตถุทุกชนิด"</p>
+    </div>
+    <div class="bg-emerald-50 p-4 text-sm text-emerald-950 space-y-1">
+      <div class="font-bold text-emerald-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> แนวคิดที่ถูกต้อง</div>
+      <p>ใช้ได้กับวัตถุที่มีส่วนของสิ่งมีชีวิตเท่านั้น เช่น ส่วนของพืชหรือสัตว์</p>
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 rounded-xl border border-slate-200 overflow-hidden">
+    <div class="bg-rose-50 p-4 text-sm text-rose-950 space-y-1">
+      <div class="font-bold text-rose-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> ความเข้าใจคลาดเคลื่อน</div>
+      <p>"คาร์บอน-14 ใช้หาอายุวัตถุที่เก่าเพียงใดก็ได้"</p>
+    </div>
+    <div class="bg-emerald-50 p-4 text-sm text-emerald-950 space-y-1">
+      <div class="font-bold text-emerald-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> แนวคิดที่ถูกต้อง</div>
+      <p>ใช้ได้ในช่วงอายุจำกัด เพราะเมื่อนานเกินไปคาร์บอน-14 เหลือน้อยเกินกว่าจะวัดได้เชื่อถือได้</p>
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 rounded-xl border border-slate-200 overflow-hidden">
+    <div class="bg-rose-50 p-4 text-sm text-rose-950 space-y-1">
+      <div class="font-bold text-rose-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> ความเข้าใจคลาดเคลื่อน</div>
+      <p>"พันธุ์พืชจากการฉายรังสีดีขึ้นเสมอ"</p>
+    </div>
+    <div class="bg-emerald-50 p-4 text-sm text-emerald-950 space-y-1">
+      <div class="font-bold text-emerald-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> แนวคิดที่ถูกต้อง</div>
+      <p>ได้ทั้งลักษณะที่ดีและไม่ดี จำเป็นต้องคัดเลือกเฉพาะพันธุ์ที่ดี</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="rounded-2xl p-5 md:p-6 border border-indigo-300 bg-indigo-50 space-y-3">
+  <h3 class="text-base font-bold text-indigo-900 flex items-center gap-2">
+    <i class="fa-solid fa-link" aria-hidden="true"></i> ประโยชน์มาพร้อมความเสี่ยง
+  </h3>
+  <p class="text-sm text-indigo-950 leading-relaxed">รังสีมีประโยชน์หลายด้าน <strong>คำถามต่อไป:</strong> เราได้รับรังสีจากที่ใดบ้าง รับมากเพียงใดจึงอันตราย และป้องกันอย่างไร</p>
+  <button type="button" onclick="openLearnPart('part-e')"
+    class="px-4 py-2 bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-bold rounded-lg transition cursor-pointer inline-flex items-center gap-2">
+    ไปที่ PART E: อันตรายและการป้องกัน <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+  </button>
+</div>
+</div>
+
+      <!-- PART E -->
+<div id="learn-tab-part-e" role="tabpanel" aria-labelledby="btn-tab-part-e" tabindex="0" class="hidden space-y-6">
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-lg font-bold text-cyan-700 flex items-center gap-2">
+  <i class="fa-solid fa-shield-halved" aria-hidden="true"></i> PART E · 20.4.2 รังสีในธรรมชาติ อันตราย และการป้องกัน
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed">ในสิ่งแวดล้อมและในร่างกายของเรามีรังสีจากการสลายของธาตุและไอโซโทปกัมมันตรังสีตลอดเวลา ในปริมาณน้อยจึงไม่เป็นอันตราย</p>
+<div class="overflow-x-auto rounded-xl border border-slate-200">
+  <table class="w-full text-sm text-left border-collapse" data-table="natural-sources">
+    <caption class="sr-only">แหล่งรังสีในธรรมชาติและปริมาณเฉลี่ยตามหนังสือเรียน</caption>
+    <thead>
+      <tr class="bg-slate-900 text-white">
+        <th scope="col" class="p-3 font-bold">แหล่ง</th>
+        <th scope="col" class="p-3 font-bold">ตัวอย่าง</th>
+        <th scope="col" class="p-3 font-bold">ปริมาณเฉลี่ย (mSv ต่อปี)</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-200 bg-white">
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">อากาศ น้ำ ดิน และหิน</th><td class="p-3">เรดอน-222 ในอากาศ ทอเรียม-232 และยูเรเนียม-238 ในดินและหิน รวมถึงสิ่งก่อสร้าง</td><td class="p-3">0.26</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">อาหาร</th><td class="p-3">โพแทสเซียม-40 ในกล้วย นม เนื้อสัตว์ และคาร์บอน-14 ในพืชและสัตว์</td><td class="p-3">0.01</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">อวกาศ (รังสีคอสมิก)</th><td class="p-3">โปรตอนพลังงานสูงชนบรรยากาศ เกิดอนุภาคหลายชนิดลงมาถึงผิวโลก</td><td class="p-3">1.0</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="text-sm text-slate-700 leading-relaxed">ค่าในตารางรวมได้ 1.27 mSv ต่อปี ขณะที่ตาราง 20.6 ในหนังสือเรียนใช้รังสีในธรรมชาติรวม 2.2 mSv ต่อปี ส่วนการประเมินของคณะกรรมการวิทยาศาสตร์แห่งสหประชาชาติ (UNSCEAR) ที่เผยแพร่ พ.ศ. 2569 ให้ค่าเฉลี่ยทั่วโลกประมาณ 3.0 mSv ต่อปี ปริมาณที่แต่ละคนได้รับต่างกันตามสภาพภูมิศาสตร์</p>
+<p class="text-sm text-slate-700 leading-relaxed">ในร่างกายมีโพแทสเซียม-40 และคาร์บอน-14 อยู่ในเซลล์ และยังได้รับจากอาหาร เครื่องดื่ม ยา หรือการตรวจรักษาด้วยรังสี</p>
+<div class="rounded-xl border border-indigo-200 bg-indigo-50 p-4 space-y-1 min-w-0">
+  <div class="text-sm font-bold text-indigo-900 flex flex-wrap items-center gap-2">
+    หน่วยซีเวิร์ต (Sv)
+    <span class="text-xs font-semibold text-indigo-800 bg-white border border-indigo-200 px-2 py-0.5 rounded-full">เสริม</span>
+  </div>
+  <p class="text-sm text-slate-700 leading-relaxed">เป็นหน่วยเอสไอที่บอกปริมาณรังสีที่มีผลทางชีวภาพต่อเนื้อเยื่อหรืออวัยวะ 1 Sv เป็นปริมาณที่มาก จึงนิยมใช้มิลลิซีเวิร์ต (mSv) หรือไมโครซีเวิร์ต (µSv)</p>
+</div>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-triangle-exclamation text-rose-600" aria-hidden="true"></i> อันตรายจากรังสี
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed">รังสีคือคลื่นแม่เหล็กไฟฟ้าความถี่สูงหรืออนุภาคความเร็วสูงที่พร้อมถ่ายโอนพลังงานให้สิ่งที่ตกกระทบ ความรุนแรงของความเสียหายขึ้นอยู่กับปริมาณรังสี ชนิดของรังสี ระยะเวลาที่ได้รับ และอวัยวะที่ได้รับ</p>
+<div class="overflow-x-auto rounded-xl border border-slate-200">
+  <table class="w-full text-sm text-left border-collapse" data-table="dose-effects">
+    <caption class="sr-only">ผลต่อร่างกายเมื่อได้รับรังสีปริมาณต่าง ๆ ตามตาราง 20.6</caption>
+    <thead>
+      <tr class="bg-slate-900 text-white">
+        <th scope="col" class="p-3 font-bold">ปริมาณรังสี (mSv)</th>
+        <th scope="col" class="p-3 font-bold">ผลหรือความหมาย</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-200 bg-white">
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">2.2</th><td class="p-3">ระดับรังสีปกติในธรรมชาติที่แต่ละคนได้รับใน 1 ปี</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">5</th><td class="p-3">ตาราง 20.6 ระบุเป็นเกณฑ์สูงสุดของประชาชนใน 1 ปี (เกณฑ์ ICRP ที่คู่มือครูอ้างคือ 1 mSv ต่อปี)</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">50</th><td class="p-3">เกณฑ์สูงสุดของผู้ปฏิบัติงานทางรังสีใน 1 ปี</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">250</th><td class="p-3">ไม่ปรากฏอาการในระยะสั้น (ตาราง 20.6 เขียนว่าไม่มีอาการทั้งระยะสั้นและระยะยาว แต่ความเสี่ยงระยะยาว เช่น มะเร็ง เพิ่มขึ้นตามปริมาณรังสีที่ได้รับ)</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">500</th><td class="p-3">เม็ดเลือดขาวลดลงเล็กน้อย</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">1000</th><td class="p-3">คลื่นเหียน อ่อนเพลีย เม็ดเลือดขาวลดลง</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">3000</th><td class="p-3">อ่อนเพลีย อาเจียน ท้องเสีย เม็ดเลือดขาวลดลง ผมร่วง เบื่ออาหาร ตัวซีด คอแห้ง มีไข้ อาจเสียชีวิตภายใน 3–6 สัปดาห์</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">6000</th><td class="p-3">อาเจียนและท้องร่วงภายใน 1–2 ชั่วโมง เม็ดเลือดลดลงอย่างรวดเร็ว ผมร่วง มีไข้ อักเสบรุนแรงที่ปากและคอ เลือดออก มีโอกาสเสียชีวิตถึง 50% ภายใน 2–6 สัปดาห์</td></tr>
+      <tr><th scope="row" class="p-3 font-semibold text-slate-900">10000</th><td class="p-3">อาการเช่นข้างต้น ผิวหนังพองบวม เสียชีวิตภายใน 2–3 สัปดาห์</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="text-sm text-slate-700 leading-relaxed">ขีดจำกัดตามคำแนะนำของคณะกรรมาธิการป้องกันอันตรายจากรังสีระหว่างประเทศ (ICRP): ประชาชนทั่วไป 1 mSv ต่อปี ผู้ปฏิบัติงานทางรังสีเฉลี่ยไม่เกิน 20 mSv ต่อปีในช่วง 5 ปี โดยปีใดปีหนึ่งไม่เกิน 50 mSv</p>
+</div>
+
+<div class="rounded-xl border border-cyan-200 bg-cyan-50 p-3 text-sm text-slate-700 flex items-center justify-between gap-3 flex-wrap"
+  data-availability="available" data-link="info01">
+  <span class="flex items-center gap-2">
+    <i class="fa-solid fa-diagram-project text-cyan-700" aria-hidden="true"></i>
+    <span>INFO01 เทียบปริมาณรังสี: เลือกกิจกรรม เกณฑ์ หรือผลต่อร่างกาย แล้วเทียบกันบนสเกลเดียว</span>
+  </span>
+  <button type="button" onclick="openSimulation('info01')"
+    class="min-h-[44px] px-4 py-2 bg-cyan-600 hover:bg-cyan-700 text-white text-sm font-bold rounded-lg transition cursor-pointer flex items-center gap-1.5">
+    <i class="fa-solid fa-flask" aria-hidden="true"></i> เปิดหน้า Simulations
+  </button>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-dna text-purple-600" aria-hidden="true"></i> รังสีทำอันตรายระดับเซลล์
+</h3>
+<p class="text-sm text-slate-700 leading-relaxed">อาการผิดปกติส่วนใหญ่มาจากความเสียหายของเซลล์ โครโมโซม และดีเอ็นเอ รังสีทำลายโครงสร้างโมเลกุลดีเอ็นเอโดยตรง หรือทำให้เกิดอนุมูลอิสระซึ่งไปทำลายดีเอ็นเออีกทีหนึ่ง เซลล์อาจผิดปกติหรือตาย</p>
+<p class="text-sm text-slate-700 leading-relaxed">ถ้าเซลล์สืบพันธุ์ได้รับรังสี การเปลี่ยนแปลงของดีเอ็นเออาจถ่ายทอดสู่ลูกหลานเป็นมิวเทชัน ซึ่งอาจให้ผลดีหรือผลเสีย แต่ส่วนใหญ่ให้ผลเสีย</p>
+<p class="text-sm text-slate-700 leading-relaxed"><strong>อุบัติเหตุในประเทศไทย:</strong> พ.ศ. 2543 ที่จังหวัดสมุทรปราการ หัวเครื่องฉายรังสีโคบอลต์-60 ที่เลิกใช้แล้วถูกนำออกจากที่จัดเก็บ และถูกคนเก็บของเก่านำไปขาย ทำให้มีผู้เจ็บป่วยและเสียชีวิต</p>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-user-shield text-cyan-600" aria-hidden="true"></i> การป้องกันอันตรายจากรังสี 3 แนวทาง
+</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="rounded-xl border border-cyan-200 bg-cyan-50 p-4 space-y-2 min-w-0">
+  <div class="text-sm font-bold text-cyan-900 flex items-center gap-2"><i class="fa-solid fa-stopwatch" aria-hidden="true"></i> 1. ใช้เวลาให้สั้น</div>
+  <p class="text-sm text-slate-700 leading-relaxed">รังสีแผ่ออกจากแหล่งกำเนิดตลอดเวลา ยิ่งอยู่นานยิ่งได้รับมาก จึงควรใช้เวลาใกล้แหล่งกำเนิดให้สั้นที่สุด</p>
+</div>
+<div class="rounded-xl border border-cyan-200 bg-cyan-50 p-4 space-y-2 min-w-0">
+  <div class="text-sm font-bold text-cyan-900 flex items-center gap-2"><i class="fa-solid fa-arrows-left-right" aria-hidden="true"></i> 2. อยู่ให้ห่าง</div>
+  <p class="text-sm text-slate-700 leading-relaxed">ยิ่งไกลจากแหล่งกำเนิด ปริมาณรังสีที่ได้รับยิ่งน้อยลง เพราะรังสีกระจายออกและสูญเสียพลังงานให้อากาศและวัตถุรอบ ๆ</p>
+</div>
+<div class="rounded-xl border border-cyan-200 bg-cyan-50 p-4 space-y-2 min-w-0">
+  <div class="text-sm font-bold text-cyan-900 flex items-center gap-2"><i class="fa-solid fa-shield" aria-hidden="true"></i> 3. ใช้วัสดุกำบัง</div>
+  <p class="text-sm text-slate-700 leading-relaxed">ถ้าต้องอยู่ใกล้นาน ใช้วัสดุที่รังสีทะลุผ่านยาก เช่น ตะกั่วหนาพอสำหรับรังสีบีตาและแกมมา และน้ำสำหรับรังสีนิวตรอน</p>
+</div>
+</div>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-radiation text-amber-600" aria-hidden="true"></i> สัญลักษณ์เตือนภัยจากรังสี
+</h3>
+<div class="flex flex-col sm:flex-row items-start gap-4">
+<svg class="w-24 h-24" viewBox="0 0 100 100" role="img" aria-label="สัญลักษณ์เตือนรังสี ใบพัดสามแฉกสีม่วงบนพื้นสีเหลือง">
+  <rect x="2" y="2" width="96" height="96" rx="12" fill="#facc15" stroke="#713f12" stroke-width="2" />
+  <circle cx="50" cy="52" r="8" fill="#6b21a8" />
+  <g fill="#6b21a8">
+    <path d="M44 41.6 L32 20.8 A36 36 0 0 1 68 20.8 L56 41.6 A12 12 0 0 0 44 41.6 Z" />
+    <path d="M62 52 L86 52 A36 36 0 0 1 68 83.2 L56 62.4 A12 12 0 0 0 62 52 Z" />
+    <path d="M44 62.4 L32 83.2 A36 36 0 0 1 14 52 L38 52 A12 12 0 0 0 44 62.4 Z" />
+  </g>
+</svg>
+<div class="space-y-2 min-w-0">
+<p class="text-sm text-slate-700 leading-relaxed">พบสัญลักษณ์ใบพัดสามแฉกตามโรงพยาบาล โรงงาน และภาชนะที่เกี่ยวข้องกับรังสี แสดงว่ามีแหล่งกำเนิดรังสี ต้องระมัดระวังและปฏิบัติตามแนวทางป้องกันทั้ง 3 ข้อ</p>
+<p class="text-sm text-slate-700 leading-relaxed">ถ้าเป็นป้ายเตือนอีกแบบที่ใช้กับแหล่งกำเนิดรังสีอันตรายสูง (มีรูปรังสี หัวกะโหลก และคนวิ่งหนี) ให้รีบออกห่างจากบริเวณหรือวัตถุนั้นทันที</p>
+<p class="text-sm text-slate-700 leading-relaxed">หากสงสัยว่ามีรังสีรั่วไหลหรือเกิดเหตุฉุกเฉินทางรังสี แจ้งสำนักงานปรมาณูเพื่อสันติ (ปส.) สายด่วน <strong>1296</strong> ตลอด 24 ชั่วโมง</p>
+</div>
+</div>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-circle-question text-rose-600" aria-hidden="true"></i> ความเข้าใจคลาดเคลื่อนที่พบบ่อย (PART E)
+</h3>
+<div class="space-y-3">
+  <div class="grid grid-cols-1 md:grid-cols-2 rounded-xl border border-slate-200 overflow-hidden">
+    <div class="bg-rose-50 p-4 text-sm text-rose-950 space-y-1">
+      <div class="font-bold text-rose-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> ความเข้าใจคลาดเคลื่อน</div>
+      <p>"หยุดฉายรังสีแล้วยังมีรังสีตกค้างอยู่ในสิ่งที่ถูกฉายเสมอ"</p>
+    </div>
+    <div class="bg-emerald-50 p-4 text-sm text-emerald-950 space-y-1">
+      <div class="font-bold text-emerald-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> แนวคิดที่ถูกต้อง</div>
+      <p>การฉายรังสีเอกซ์หรือแกมมาจากโคบอลต์-60 เมื่อหยุดฉายแล้วไม่มีรังสีตกค้าง ต่างจากการปนเปื้อนสารกัมมันตรังสี ส่วนการฉายนิวตรอนทำให้วัตถุมีกัมมันตรังสีได้ เช่น โทแพซที่ฉายนิวตรอนต้องเก็บไว้จนรังสีลดลงก่อนนำมาใช้</p>
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 rounded-xl border border-slate-200 overflow-hidden">
+    <div class="bg-rose-50 p-4 text-sm text-rose-950 space-y-1">
+      <div class="font-bold text-rose-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> ความเข้าใจคลาดเคลื่อน</div>
+      <p>"เอกซเรย์ครั้งเดียวได้รับรังสีเกินเกณฑ์ของประชาชน"</p>
+    </div>
+    <div class="bg-emerald-50 p-4 text-sm text-emerald-950 space-y-1">
+      <div class="font-bold text-emerald-700 flex items-center gap-1.5"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> แนวคิดที่ถูกต้อง</div>
+      <p>เอกซเรย์ทรวงอก 1 ครั้งประมาณ 0.1 mSv น้อยกว่าเกณฑ์ประชาชน 1 mSv ต่อปี</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-3">
+<h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+  <i class="fa-solid fa-clipboard-question text-blue-600" aria-hidden="true"></i> คำถามตรวจสอบความเข้าใจ 20.4
+</h3>
+<ol class="space-y-3">
+  <li class="space-y-2">
+    <p class="text-sm text-slate-800 leading-relaxed"><strong>1.</strong> จงยกตัวอย่างประโยชน์ของรังสีในด้านการแพทย์อย่างน้อย 2 ตัวอย่าง</p>
+    <details class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800">
+  <summary class="cursor-pointer font-semibold text-blue-700">ดูแนวคำตอบ</summary>
+  <p class="mt-2 leading-relaxed">ใช้รังสีแกมมาจากโคบอลต์-60 รักษามะเร็ง และใช้โซเดียม-24 ติดตามการหมุนเวียนของเลือด</p>
+</details>
+  </li>
+  <li class="space-y-2">
+    <p class="text-sm text-slate-800 leading-relaxed"><strong>2.</strong> นักโบราณคดีใช้ความรู้ด้านไอโซโทปกัมมันตรังสีหาอายุวัตถุโบราณอย่างไร</p>
+    <details class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800">
+  <summary class="cursor-pointer font-semibold text-blue-700">ดูแนวคำตอบ</summary>
+  <p class="mt-2 leading-relaxed">เทียบปริมาณหรือกัมมันตภาพของคาร์บอน-14 ในซากกับของสิ่งมีชีวิต แล้วคำนวณเวลาจากครึ่งชีวิต</p>
+</details>
+  </li>
+  <li class="space-y-2">
+    <p class="text-sm text-slate-800 leading-relaxed"><strong>3.</strong> จงยกตัวอย่างประโยชน์ของรังสีในด้านอุตสาหกรรมอย่างน้อย 2 ตัวอย่าง</p>
+    <details class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800">
+  <summary class="cursor-pointer font-semibold text-blue-700">ดูแนวคำตอบ</summary>
+  <p class="mt-2 leading-relaxed">ฉายรังสีให้ยางและพลาสติกแข็งแรงขึ้น และเปลี่ยนสีอัญมณี</p>
+</details>
+  </li>
+  <li class="space-y-2">
+    <p class="text-sm text-slate-800 leading-relaxed"><strong>4.</strong> การฉายรังสีให้ส่วนของพืชชักนำให้เกิดมิวเทชันได้อย่างไร</p>
+    <details class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800">
+  <summary class="cursor-pointer font-semibold text-blue-700">ดูแนวคำตอบ</summary>
+  <p class="mt-2 leading-relaxed">รังสีทะลุเนื้อเยื่อไปทำให้เกิดการเปลี่ยนแปลงในระดับยีน</p>
+</details>
+  </li>
+  <li class="space-y-2">
+    <p class="text-sm text-slate-800 leading-relaxed"><strong>5.</strong> ในชีวิตประจำวันเราได้รับรังสีจากแหล่งใดบ้าง ระบุอย่างน้อย 3 แหล่ง</p>
+    <details class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800">
+  <summary class="cursor-pointer font-semibold text-blue-700">ดูแนวคำตอบ</summary>
+  <p class="mt-2 leading-relaxed">อากาศ น้ำ ดิน หิน อาหาร และรังสีคอสมิก</p>
+</details>
+  </li>
+  <li class="space-y-2">
+    <p class="text-sm text-slate-800 leading-relaxed"><strong>6.</strong> ถ้าร่างกายได้รับรังสีมากเกินไป จะมีอาการเริ่มต้นที่สังเกตได้อย่างไร</p>
+    <details class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800">
+  <summary class="cursor-pointer font-semibold text-blue-700">ดูแนวคำตอบ</summary>
+  <p class="mt-2 leading-relaxed">คลื่นเหียนและอ่อนเพลีย</p>
+</details>
+  </li>
+  <li class="space-y-2">
+    <p class="text-sm text-slate-800 leading-relaxed"><strong>7.</strong> ถ้าจำเป็นต้องอยู่ใกล้บริเวณที่มีรังสี ควรปฏิบัติอย่างไร</p>
+    <details class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800">
+  <summary class="cursor-pointer font-semibold text-blue-700">ดูแนวคำตอบ</summary>
+  <p class="mt-2 leading-relaxed">ใช้เวลาให้สั้น อยู่ให้ห่าง และใช้วัสดุกำบังรังสี</p>
+</details>
+  </li>
+  <li class="space-y-2">
+    <p class="text-sm text-slate-800 leading-relaxed"><strong>8.</strong> ชุดหรืออุปกรณ์สวมใส่เพื่อป้องกันรังสีควรทำจากวัสดุใด</p>
+    <details class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-800">
+  <summary class="cursor-pointer font-semibold text-blue-700">ดูแนวคำตอบ</summary>
+  <p class="mt-2 leading-relaxed">ตะกั่วที่มีความหนาเพียงพอ (กำบังรังสีบีตาและแกมมา)</p>
+</details>
+  </li>
+</ol>
+</div>
+
+<div class="rounded-2xl p-5 md:p-6 border border-indigo-300 bg-indigo-50 space-y-3">
+  <h3 class="text-base font-bold text-indigo-900 flex items-center gap-2">
+    <i class="fa-solid fa-link" aria-hidden="true"></i> ปิดหัวข้อ 20.3–20.4
+  </h3>
+  <p class="text-sm text-indigo-950 leading-relaxed">ปฏิกิริยานิวเคลียร์เปลี่ยนมวลส่วนหนึ่งเป็นพลังงาน รังสีใช้ประโยชน์ได้หลายด้านแต่เป็นอันตรายเมื่อได้รับมากเกินไป ความเข้าใจเรื่องปริมาณและการป้องกันช่วยให้อยู่กับเทคโนโลยีนี้ได้อย่างปลอดภัย</p>
+</div>
+</div>
+
+<!-- References -->
+<details class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 text-sm text-slate-700">
+  <summary class="cursor-pointer font-bold text-slate-800">แหล่งอ้างอิงของเนื้อหา</summary>
+  <ul class="list-disc pl-5 mt-3 space-y-1.5">
+    <li>สถาบันส่งเสริมการสอนวิทยาศาสตร์และเทคโนโลยี (สสวท.), <em>หนังสือเรียนรายวิชาเพิ่มเติม ฟิสิกส์ ชั้นมัธยมศึกษาปีที่ 6 เล่ม 6</em>, บทที่ 20 หัวข้อ 20.3–20.4 หน้า 161–185 และคำถามท้ายบทที่ 20</li>
+    <li>สสวท., <em>คู่มือครูรายวิชาเพิ่มเติม ฟิสิกส์ ชั้นมัธยมศึกษาปีที่ 6 เล่ม 6</em>, หัวข้อ 20.3–20.4 ความเข้าใจคลาดเคลื่อน ตัวอย่างการหาอายุ และแนวคำตอบ</li>
+    <li>มวลอะตอม: <a href="https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=&ascii=ascii&isotype=all" target="_blank" rel="noopener noreferrer" class="text-cyan-700 underline hover:text-cyan-900 break-words">NIST Atomic Weights and Isotopic Compositions</a></li>
+    <li>รังสีในธรรมชาติ: <a href="https://unis.unvienna.org/unis/en/pressrels/2026/unisous453.html" target="_blank" rel="noopener noreferrer" class="text-cyan-700 underline hover:text-cyan-900 break-words">ข่าว UNSCEAR ของสหประชาชาติ พ.ศ. 2569</a></li>
+    <li>ช่วงอายุของคาร์บอน-14: <a href="https://www.cambridge.org/core/journals/radiocarbon/article/recent-developments-in-calibration-for-archaeological-and-environmental-samples/671DCC8A4A38ACF57786EFC659E5D8F6" target="_blank" rel="noopener noreferrer" class="text-cyan-700 underline hover:text-cyan-900 break-words">Radiocarbon: การปรับเทียบ IntCal20</a></li>
+    <li>กำหนดการ ITER: <a href="https://iter.org/sites/default/files/media/2024-07/baseline_press_conference_summary_july-2024_b.pdf" target="_blank" rel="noopener noreferrer" class="text-cyan-700 underline hover:text-cyan-900 break-words">สรุปการแถลงข่าวของ ITER กรกฎาคม 2024</a></li>
+    <li>สายด่วน 1296: <a href="https://oap.go.th/wp-content/uploads/2024/09/%E0%B8%82%E0%B9%89%E0%B8%AD%E0%B8%9E%E0%B8%B6%E0%B8%87%E0%B8%9B%E0%B8%8F%E0%B8%B4%E0%B8%9A%E0%B8%B1%E0%B8%95%E0%B8%B4%E0%B8%81%E0%B8%A3%E0%B8%93%E0%B8%B5%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%97%E0%B9%88%E0%B8%A7%E0%B8%A1.pdf" target="_blank" rel="noopener noreferrer" class="text-cyan-700 underline hover:text-cyan-900 break-words">เอกสารของสำนักงานปรมาณูเพื่อสันติ</a></li>
+    <li>ความเสี่ยงระยะยาวจากรังสี: <a href="https://www.env.go.jp/en/chemi/rhm/basic-info/2018/04-01-05.html" target="_blank" rel="noopener noreferrer" class="text-cyan-700 underline hover:text-cyan-900 break-words">เอกสารผลของรังสีต่อสุขภาพ กระทรวงสิ่งแวดล้อมญี่ปุ่น</a></li>
+    <li>อัญมณีที่ฉายนิวตรอน: <a href="https://www.nrc.gov/reading-rm/doc-collections/fact-sheets/irradiated-gemstones.html" target="_blank" rel="noopener noreferrer" class="text-cyan-700 underline hover:text-cyan-900 break-words">คณะกรรมการกำกับกิจการนิวเคลียร์สหรัฐฯ (NRC)</a></li>
+    <li>ทอเรียม-232 และวัสดุของเครื่องปฏิกรณ์ฟิวชัน: World Nuclear Association <a href="https://world-nuclear.org/information-library/current-and-future-generation/thorium" target="_blank" rel="noopener noreferrer" class="text-cyan-700 underline hover:text-cyan-900 break-words">Thorium</a> และ <a href="https://world-nuclear.org/information-library/current-and-future-generation/nuclear-fusion-power" target="_blank" rel="noopener noreferrer" class="text-cyan-700 underline hover:text-cyan-900 break-words">Nuclear Fusion Power</a></li>
+    <li>ค่าความร้อนของน้ำมันเตา: <a href="https://unstats.un.org/unsd/energystats/pubs/yearbook/2023/08i.pdf" target="_blank" rel="noopener noreferrer" class="text-cyan-700 underline hover:text-cyan-900 break-words">UN Energy Statistics Yearbook</a></li>
+    <li>กล่องที่มีป้าย "เสริม" สรุปจากกรอบความรู้เพิ่มเติมของหนังสือเรียนและแหล่งข้างต้น</li>
+    <li>ภาพประกอบ กราฟ และแบบจำลองสร้างขึ้นใหม่โดยผู้พัฒนา ไม่ได้คัดลอกรูปจากหนังสือเรียน</li>
+  </ul>
+</details>
+    </section>
+
+    <!-- ========================================================================
+         SECTION 3: SIMULATIONS (sec-simulations) — SIM01, SIM02, SIM03 and the INFO01 infographic
+         ======================================================================== -->
+    <section id="sec-simulations" data-availability="available"
+      class="hidden space-y-6 animate-[fadeIn_0.3s_ease-out]">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <h2 tabindex="-1" class="text-2xl font-bold text-slate-800 focus:outline-none">
+            🔬 Simulations: แบบจำลองเชิงโต้ตอบ
+          </h2>
+          <p class="text-sm text-slate-600">
+            <a href="#sim01" class="text-cyan-700 underline hover:text-cyan-900">SIM01 ปฏิกิริยาลูกโซ่</a> ·
+            <a href="#sim02" class="text-cyan-700 underline hover:text-cyan-900">SIM02 ฟิชชันและฟิวชัน</a> ·
+            <a href="#sim03" class="text-cyan-700 underline hover:text-cyan-900">SIM03 หาอายุด้วยคาร์บอน-14</a> ·
+            <a href="#info01" class="text-cyan-700 underline hover:text-cyan-900">INFO01 เทียบปริมาณรังสี</a>
+          </p>
+        </div>
+        <button type="button" onclick="showSection('home')"
+          class="self-start sm:self-auto px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-sm font-semibold border border-slate-200 transition flex items-center gap-1.5 cursor-pointer">
+          <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> กลับหน้าแรก
+        </button>
+      </div>
+
+<div id="sim01" data-sim="sim01"
+  class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-5 scroll-mt-40">
+  <div class="flex items-center justify-between flex-wrap gap-2">
+    <h3 id="sim01-title" tabindex="-1" class="text-lg font-bold text-cyan-700 flex items-center gap-2 focus:outline-none">
+      <i class="fa-solid fa-circle-nodes" aria-hidden="true"></i> SIM01 · ปฏิกิริยาลูกโซ่
+    </h3>
+    <span class="text-xs text-slate-700 bg-slate-100 px-3 py-1 rounded-full border border-slate-200">ตัวหน่วง · แท่งควบคุม</span>
+  </div>
+  <p class="text-sm text-slate-700 leading-relaxed">เลือกว่าจะใช้ตัวหน่วงนิวตรอนหรือไม่ และให้แท่งควบคุมจับนิวตรอนร้อยละเท่าใด แล้วเดินปฏิกิริยาทีละรุ่น สังเกตว่าจำนวนนิวตรอนเพิ่มขึ้น คงตัว หรือลดลง</p>
+
+  <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-4">
+<div class="flex flex-wrap items-center gap-2">
+  <button type="button" id="sim01-moderator" aria-pressed="true" class="min-h-[44px] px-4 py-2 rounded-lg text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 aria-pressed:bg-cyan-50 aria-pressed:text-cyan-900 aria-pressed:border-cyan-500 cursor-pointer flex items-center gap-1.5 disabled:cursor-not-allowed disabled:opacity-50">
+    <i class="fa-solid fa-droplet" aria-hidden="true"></i> <span id="sim01-moderator-label">มีตัวหน่วงนิวตรอน</span>
+  </button>
+</div>
+<div class="space-y-1">
+  <div class="flex items-center justify-between gap-2 flex-wrap">
+    <label for="sim01-rod" class="text-xs font-bold text-slate-700">นิวตรอนที่แท่งควบคุมจับไว้</label>
+    <span id="sim01-rod-label" class="text-sm font-bold text-slate-900">ร้อยละ 0</span>
+  </div>
+  <input type="range" id="sim01-rod" min="0" max="100" step="10" value="0" class="w-full h-11 accent-cyan-600 cursor-pointer" />
+</div>
+<div class="flex flex-wrap gap-2">
+  <button type="button" id="sim01-step" class="min-h-[44px] px-4 py-2 rounded-lg text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 aria-pressed:bg-cyan-50 aria-pressed:text-cyan-900 aria-pressed:border-cyan-500 cursor-pointer flex items-center gap-1.5 disabled:cursor-not-allowed disabled:opacity-50">
+    <i class="fa-solid fa-forward-step" aria-hidden="true"></i> รุ่นถัดไป
+  </button>
+  <button type="button" id="sim01-run" class="min-h-[44px] px-4 py-2 rounded-lg text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 aria-pressed:bg-cyan-50 aria-pressed:text-cyan-900 aria-pressed:border-cyan-500 cursor-pointer flex items-center gap-1.5 disabled:cursor-not-allowed disabled:opacity-50">
+    <i class="fa-solid fa-forward-fast" aria-hidden="true"></i> เดินครบทุกรุ่น
+  </button>
+  <button type="button" id="sim01-reset" class="min-h-[44px] px-4 py-2 rounded-lg text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 aria-pressed:bg-cyan-50 aria-pressed:text-cyan-900 aria-pressed:border-cyan-500 cursor-pointer flex items-center gap-1.5 disabled:cursor-not-allowed disabled:opacity-50">
+  <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> กลับไปที่ค่าเริ่มต้น (Reset)
+</button>
+</div>
+  </div>
+
+  <div class="bg-slate-950 rounded-xl overflow-hidden border border-slate-800">
+    <canvas id="sim01-canvas" role="img" aria-label="SIM01 · ปฏิกิริยาลูกโซ่" class="w-full h-[420px] md:h-[460px] block">
+      เบราว์เซอร์นี้ไม่รองรับภาพ canvas — ดูค่าและคำอธิบายด้านล่างแทน
+    </canvas>
+  </div>
+
+  <dl class="grid grid-cols-1 min-[380px]:grid-cols-2 lg:grid-cols-4 gap-3">
+  <div class="rounded-xl bg-amber-50 border border-amber-300 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-amber-800">ตัวคูณนิวตรอนต่อรุ่น (k)</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-amber-950 break-words"><span data-sim01-value="k"></span></dd>
+  </div>
+  <div class="rounded-xl bg-white border border-slate-200 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-slate-500">รุ่นที่</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-slate-900 break-words"><span data-sim01-value="generation"></span></dd>
+  </div>
+  <div class="rounded-xl bg-pink-50 border border-pink-300 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-pink-800">นิวตรอนในรุ่นนี้ (เฉลี่ย)</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-pink-950 break-words"><span data-sim01-value="neutrons"></span></dd>
+  </div>
+  <div class="rounded-xl bg-white border border-slate-200 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-slate-500">ฟิชชันสะสม</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-slate-900 break-words"><span data-sim01-value="fissions"></span></dd>
+  </div>
+  <div class="rounded-xl bg-cyan-50 border border-cyan-300 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-cyan-800">พลังงานสะสม</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-cyan-950 break-words"><span data-sim01-value="energy"></span></dd>
+  </div>
+  <div class="rounded-xl bg-amber-50 border border-amber-300 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-amber-800">สภาพของปฏิกิริยา</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-amber-950 break-words"><span data-sim01-value="state"></span></dd>
+  </div>
+</dl>
+
+  <div class="rounded-r-lg border-l-4 border-cyan-500 bg-slate-50 px-3 py-2">
+    <div class="text-[11px] font-bold text-slate-500">ตอนนี้เห็นอะไร</div>
+    <p id="sim01-description" role="status" class="text-sm text-slate-800 leading-relaxed"></p>
+  </div>
+
+  <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 space-y-2">
+    <h4 class="font-bold text-slate-800">อ่านภาพนี้อย่างไร</h4>
+    <ul class="list-disc pl-5 space-y-1.5 leading-relaxed">
+      <li><strong>k มากกว่า 1:</strong> นิวตรอนเพิ่มขึ้นทุกรุ่น พลังงานเพิ่มเร็วมาก</li>
+      <li><strong>k เท่ากับ 1:</strong> นิวตรอนเท่าเดิมทุกรุ่น เป็นสภาพที่โรงไฟฟ้าต้องการ (ลองให้แท่งควบคุมจับร้อยละ 50)</li>
+      <li><strong>k น้อยกว่า 1:</strong> ปฏิกิริยาค่อย ๆ หยุด เช่น เมื่อไม่มีตัวหน่วง</li>
+    </ul>
+  </div>
+
+  <details class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
+    <summary class="cursor-pointer font-bold text-slate-800">แบบจำลองนี้ใช้อะไร และมีข้อจำกัดอะไร</summary>
+    <ul class="list-disc pl-5 mt-3 space-y-1.5 leading-relaxed">
+      <li><strong>ค่าในแบบจำลองสมมติขึ้นเพื่อการเรียนรู้</strong> ไม่ใช่ค่าจริงของเครื่องปฏิกรณ์: ฟิชชันเฉลี่ยให้นิวตรอน 2.5 ตัว โอกาสที่นิวตรอนทำให้เกิดฟิชชันต่อคือ 0.8 เมื่อมีตัวหน่วง และ 0.3 เมื่อไม่มี เริ่มด้วยนิวตรอน 100 ตัว</li>
+      <li>ตัวคูณต่อรุ่น k = (1 − สัดส่วนที่แท่งควบคุมจับ) × โอกาสเกิดฟิชชัน × 2.5</li>
+      <li>แสดงค่าเฉลี่ยของแต่ละรุ่น จึงอาจเป็นทศนิยม ของจริงเป็นกระบวนการสุ่ม</li>
+      <li>พลังงานต่อฟิชชันใช้ค่าจากปฏิกิริยาในตัวอย่าง 20.10</li>
+    </ul>
+  </details>
+</div>
+
+<div id="sim02" data-sim="sim02"
+  class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-5 scroll-mt-40">
+  <div class="flex items-center justify-between flex-wrap gap-2">
+    <h3 id="sim02-title" tabindex="-1" class="text-lg font-bold text-cyan-700 flex items-center gap-2 focus:outline-none">
+      <i class="fa-solid fa-atom" aria-hidden="true"></i> SIM02 · ฟิชชันและฟิวชัน
+    </h3>
+    <span class="text-xs text-slate-700 bg-slate-100 px-3 py-1 rounded-full border border-slate-200">\( E = (\Delta m)c^2 \)</span>
+  </div>
+  <p class="text-sm text-slate-700 leading-relaxed">เลือกปฏิกิริยานิวเคลียร์ แล้วตรวจว่าเลขมวลและเลขอะตอมสองข้างเท่ากัน ดูมวลที่ลดลง และพลังงานที่ได้</p>
+
+  <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-4">
+<div class="space-y-2">
+  <div id="sim02-reactions-label" class="text-xs font-bold text-slate-700">ปฏิกิริยา</div>
+  <div id="sim02-reactions" role="radiogroup" aria-labelledby="sim02-reactions-label" class="flex flex-wrap gap-2"></div>
+</div>
+<div id="sim02-equation" class="overflow-x-auto text-slate-900"></div>
+<button type="button" id="sim02-reset" class="min-h-[44px] px-4 py-2 rounded-lg text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 aria-pressed:bg-cyan-50 aria-pressed:text-cyan-900 aria-pressed:border-cyan-500 cursor-pointer flex items-center gap-1.5 disabled:cursor-not-allowed disabled:opacity-50">
+  <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> กลับไปที่ค่าเริ่มต้น (Reset)
+</button>
+  </div>
+
+  <div class="bg-slate-950 rounded-xl overflow-hidden border border-slate-800">
+    <canvas id="sim02-canvas" role="img" aria-label="SIM02 · ฟิชชันและฟิวชัน" class="w-full h-[420px] md:h-[460px] block">
+      เบราว์เซอร์นี้ไม่รองรับภาพ canvas — ดูค่าและคำอธิบายด้านล่างแทน
+    </canvas>
+  </div>
+
+  <dl class="grid grid-cols-1 min-[380px]:grid-cols-2 lg:grid-cols-4 gap-3">
+  <div class="rounded-xl bg-amber-50 border border-amber-300 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-amber-800">ปฏิกิริยาที่เลือก</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-amber-950 break-words"><span data-sim02-value="name"></span></dd>
+  </div>
+  <div class="rounded-xl bg-pink-50 border border-pink-300 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-pink-800">ชนิด</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-pink-950 break-words"><span data-sim02-value="type"></span></dd>
+  </div>
+  <div class="rounded-xl bg-white border border-slate-200 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-slate-500">ผลรวมเลขมวล ก่อน → หลัง</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-slate-900 break-words"><span data-sim02-value="aSum"></span></dd>
+  </div>
+  <div class="rounded-xl bg-white border border-slate-200 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-slate-500">ผลรวมเลขอะตอม ก่อน → หลัง</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-slate-900 break-words"><span data-sim02-value="zSum"></span></dd>
+  </div>
+  <div class="rounded-xl bg-white border border-slate-200 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-slate-500">มวลรวมก่อน</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-slate-900 break-words"><span data-sim02-value="massBefore"></span></dd>
+  </div>
+  <div class="rounded-xl bg-white border border-slate-200 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-slate-500">มวลรวมหลัง</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-slate-900 break-words"><span data-sim02-value="massAfter"></span></dd>
+  </div>
+  <div class="rounded-xl bg-cyan-50 border border-cyan-300 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-cyan-800">มวลที่ลดลง</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-cyan-950 break-words"><span data-sim02-value="massDefect"></span></dd>
+  </div>
+  <div class="rounded-xl bg-cyan-50 border border-cyan-300 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-cyan-800">พลังงาน</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-cyan-950 break-words"><span data-sim02-value="energy"></span></dd>
+  </div>
+  <div class="rounded-xl bg-white border border-slate-200 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-slate-500">พลังงานในหน่วยจูล</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-slate-900 break-words"><span data-sim02-value="joules"></span></dd>
+  </div>
+  <div class="rounded-xl bg-amber-50 border border-amber-300 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-amber-800">พลังงานต่อมวลตั้งต้น</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-amber-950 break-words"><span data-sim02-value="perU"></span></dd>
+  </div>
+  <div class="rounded-xl bg-white border border-slate-200 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-slate-500">เทียบกับฟิชชันตัวอย่าง 20.10</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-slate-900 break-words"><span data-sim02-value="compare"></span></dd>
+  </div>
+  <div class="rounded-xl bg-white border border-slate-200 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-slate-500">ที่มา</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-slate-900 break-words"><span data-sim02-value="source"></span></dd>
+  </div>
+</dl>
+
+  <div class="rounded-r-lg border-l-4 border-cyan-500 bg-slate-50 px-3 py-2">
+    <div class="text-[11px] font-bold text-slate-500">ตอนนี้เห็นอะไร</div>
+    <p id="sim02-description" role="status" class="text-sm text-slate-800 leading-relaxed"></p>
+  </div>
+
+  <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 space-y-2">
+    <h4 class="font-bold text-slate-800">อ่านภาพนี้อย่างไร</h4>
+    <ul class="list-disc pl-5 space-y-1.5 leading-relaxed">
+      <li><strong>แท่งกราฟ</strong> คือพลังงานต่อมวลตั้งต้นของแต่ละปฏิกิริยา แท่งที่เลือกมีกรอบกำกับ</li>
+      <li><strong>พลังงานติดลบ</strong> หมายความว่ามวลหลังปฏิกิริยามากกว่าก่อน ต้องให้พลังงานเข้าไปจึงจะเกิดได้ เช่น ปฏิกิริยาของแบล็กเกต</li>
+      <li>ฟิชชันให้พลังงานต่อครั้งมาก แต่ฟิวชันหลายปฏิกิริยาให้พลังงานต่อมวลมากกว่า</li>
+    </ul>
+  </div>
+
+  <details class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
+    <summary class="cursor-pointer font-bold text-slate-800">แบบจำลองนี้ใช้อะไร และมีข้อจำกัดอะไร</summary>
+    <ul class="list-disc pl-5 mt-3 space-y-1.5 leading-relaxed">
+      <li>ใช้มวลอะตอมจาก NIST (6 ตำแหน่ง) และ 1 u เทียบเท่า 931.494 MeV ค่าจึงอาจต่างจากหนังสือเรียนเล็กน้อย</li>
+      <li>ปฏิกิริยาที่มีโพซิตรอนนับอิเล็กตรอนที่เหลือจากมวลอะตอมด้วย</li>
+      <li>คำนวณเฉพาะมวลที่ลดลง ไม่ได้บอกว่าปฏิกิริยาเกิดง่ายหรือยาก หรือต้องใช้อุณหภูมิเท่าใด</li>
+    </ul>
+  </details>
+</div>
+
+<div id="sim03" data-sim="sim03"
+  class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-5 scroll-mt-40">
+  <div class="flex items-center justify-between flex-wrap gap-2">
+    <h3 id="sim03-title" tabindex="-1" class="text-lg font-bold text-cyan-700 flex items-center gap-2 focus:outline-none">
+      <i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> SIM03 · หาอายุด้วยคาร์บอน-14
+    </h3>
+    <span class="text-xs text-slate-700 bg-slate-100 px-3 py-1 rounded-full border border-slate-200">\( T_{\frac{1}{2}} = 5730 \) ปี</span>
+  </div>
+  <p class="text-sm text-slate-700 leading-relaxed">บอกว่าคาร์บอน-14 เหลือร้อยละเท่าใดของขณะมีชีวิต แล้วอ่านอายุ หรือเลื่อนเวลา แล้วดูว่าเหลือเท่าใด แตะบนกราฟเพื่อเลือกเวลาได้</p>
+
+  <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-4">
+<div class="space-y-2">
+  <div id="sim03-presets-label" class="text-xs font-bold text-slate-700">ตัวอย่างจากคู่มือครู</div>
+  <div id="sim03-presets" role="radiogroup" aria-labelledby="sim03-presets-label" class="flex flex-wrap gap-2"></div>
+</div>
+<div id="sim03-form" class="space-y-1">
+  <label for="sim03-percent" class="block text-xs font-bold text-slate-700">คาร์บอน-14 ที่เหลือ (ร้อยละ)</label>
+  <div class="flex flex-wrap gap-2">
+    <div class="w-40"><input id="sim03-percent" type="text" inputmode="decimal" autocomplete="off" maxlength="10" aria-describedby="sim03-error" class="w-full min-h-[44px] rounded-lg border-2 border-slate-300 px-3 py-2 text-base text-slate-900 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-200 aria-[invalid=true]:border-rose-600" /></div>
+    <button type="button" id="sim03-apply" class="min-h-[44px] px-4 py-2 rounded-lg text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 aria-pressed:bg-cyan-50 aria-pressed:text-cyan-900 aria-pressed:border-cyan-500 cursor-pointer flex items-center gap-1.5 disabled:cursor-not-allowed disabled:opacity-50"><i class="fa-solid fa-calculator" aria-hidden="true"></i> หาอายุ</button>
+  </div>
+  <p id="sim03-error" role="alert" class="text-sm font-semibold text-rose-800"></p>
+</div>
+<div class="space-y-1">
+  <div class="flex items-center justify-between gap-2 flex-wrap">
+    <label for="sim03-time" class="text-xs font-bold text-slate-700">เวลาหลังจากตาย</label>
+    <span id="sim03-time-label" class="text-sm font-bold text-slate-900"></span>
+  </div>
+  <input type="range" id="sim03-time" min="0" max="100" step="1" class="w-full h-11 accent-cyan-600 cursor-pointer" />
+</div>
+<button type="button" id="sim03-reset" class="min-h-[44px] px-4 py-2 rounded-lg text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 aria-pressed:bg-cyan-50 aria-pressed:text-cyan-900 aria-pressed:border-cyan-500 cursor-pointer flex items-center gap-1.5 disabled:cursor-not-allowed disabled:opacity-50">
+  <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> กลับไปที่ค่าเริ่มต้น (Reset)
+</button>
+  </div>
+
+  <div class="bg-slate-950 rounded-xl overflow-hidden border border-slate-800">
+    <canvas id="sim03-canvas" role="img" aria-label="SIM03 · หาอายุด้วยคาร์บอน-14" class="w-full h-[420px] md:h-[460px] block">
+      เบราว์เซอร์นี้ไม่รองรับภาพ canvas — ดูค่าและคำอธิบายด้านล่างแทน
+    </canvas>
+  </div>
+
+  <dl class="grid grid-cols-1 min-[380px]:grid-cols-2 lg:grid-cols-4 gap-3">
+  <div class="rounded-xl bg-amber-50 border border-amber-300 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-amber-800">อายุโดยประมาณ</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-amber-950 break-words"><span data-sim03-value="age"></span></dd>
+  </div>
+  <div class="rounded-xl bg-pink-50 border border-pink-300 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-pink-800">คาร์บอน-14 ที่เหลือ</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-pink-950 break-words"><span data-sim03-value="percent"></span></dd>
+  </div>
+  <div class="rounded-xl bg-white border border-slate-200 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-slate-500">N/N₀</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-slate-900 break-words"><span data-sim03-value="ratio"></span></dd>
+  </div>
+  <div class="rounded-xl bg-white border border-slate-200 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-slate-500">จำนวนครึ่งชีวิต</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-slate-900 break-words"><span data-sim03-value="halfLives"></span></dd>
+  </div>
+  <div class="rounded-xl bg-white border border-slate-200 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-slate-500">ไอโซโทป</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-slate-900 break-words"><span data-sim03-value="name"></span></dd>
+  </div>
+  <div class="rounded-xl bg-white border border-slate-200 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-slate-500">เวลา</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-slate-900 break-words"><span data-sim03-value="time"></span></dd>
+  </div>
+  <div class="rounded-xl bg-cyan-50 border border-cyan-300 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-cyan-800">ความน่าเชื่อถือของวิธี</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-cyan-950 break-words"><span data-sim03-value="reliability"></span></dd>
+  </div>
+</dl>
+
+  <div class="rounded-r-lg border-l-4 border-cyan-500 bg-slate-50 px-3 py-2">
+    <div class="text-[11px] font-bold text-slate-500">ตอนนี้เห็นอะไร</div>
+    <p id="sim03-description" role="status" class="text-sm text-slate-800 leading-relaxed"></p>
+  </div>
+
+  <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 space-y-2">
+    <h4 class="font-bold text-slate-800">อ่านภาพนี้อย่างไร</h4>
+    <ul class="list-disc pl-5 space-y-1.5 leading-relaxed">
+      <li>ทุก 5730 ปี คาร์บอน-14 เหลือครึ่งหนึ่งของเดิม</li>
+      <li>เส้นกราฟลดลงเร็วในช่วงแรก แล้วเข้าใกล้ศูนย์ ช่วงที่เส้นเกือบราบวัดความต่างได้ยาก</li>
+    </ul>
+  </div>
+
+  <details class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
+    <summary class="cursor-pointer font-bold text-slate-800">แบบจำลองนี้ใช้อะไร และมีข้อจำกัดอะไร</summary>
+    <ul class="list-disc pl-5 mt-3 space-y-1.5 leading-relaxed">
+      <li>ใช้ \( N = N_0 e^{-\lambda t} \) โดย \( \lambda = 0.693/T_{\frac{1}{2}} \) และ \( T_{\frac{1}{2}} = 5730 \) ปี</li>
+      <li>สมมติว่าอัตราส่วนคาร์บอน-14 ในบรรยากาศคงที่ ของจริงเปลี่ยนแปลงตามยุค การหาอายุจริงจึงต้องปรับเทียบ (เช่น IntCal20)</li>
+      <li>เกินประมาณ 50 000 ปีแล้ว ผลที่คำนวณได้เป็นเพียงค่าทางคณิตศาสตร์ ไม่ใช่อายุที่วัดได้จริง</li>
+    </ul>
+  </details>
+</div>
+
+<div id="info01" data-sim="info01"
+  class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-5 scroll-mt-40">
+  <div class="flex items-center justify-between flex-wrap gap-2">
+    <h3 id="info01-title" tabindex="-1" class="text-lg font-bold text-cyan-700 flex items-center gap-2 focus:outline-none">
+      <i class="fa-solid fa-chart-bar" aria-hidden="true"></i> INFO01 · เทียบปริมาณรังสี
+    </h3>
+    <span class="text-xs text-slate-700 bg-slate-100 px-3 py-1 rounded-full border border-slate-200">หน่วย mSv</span>
+  </div>
+  <p class="text-sm text-slate-700 leading-relaxed">เลือกกิจกรรม เกณฑ์ขีดจำกัด หรือระดับที่มีผลต่อร่างกาย แล้วเทียบกับรังสีในธรรมชาติและเกณฑ์ของประชาชน</p>
+
+  <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-4">
+<div class="space-y-2">
+  <div id="info01-activity-label" class="text-xs font-bold text-slate-700">กิจกรรมและสิ่งแวดล้อม (mSv)</div>
+  <div id="info01-activity" role="radiogroup" aria-labelledby="info01-activity-label" class="flex flex-wrap gap-2"></div>
+</div>
+<div class="space-y-2">
+  <div id="info01-limit-label" class="text-xs font-bold text-slate-700">เกณฑ์ขีดจำกัดต่อปี (mSv)</div>
+  <div id="info01-limit" role="radiogroup" aria-labelledby="info01-limit-label" class="flex flex-wrap gap-2"></div>
+</div>
+<div class="space-y-2">
+  <div id="info01-effect-label" class="text-xs font-bold text-slate-700">ผลต่อร่างกายเมื่อได้รับ (mSv)</div>
+  <div id="info01-effect" role="radiogroup" aria-labelledby="info01-effect-label" class="flex flex-wrap gap-2"></div>
+</div>
+<button type="button" id="info01-reset" class="min-h-[44px] px-4 py-2 rounded-lg text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 aria-pressed:bg-cyan-50 aria-pressed:text-cyan-900 aria-pressed:border-cyan-500 cursor-pointer flex items-center gap-1.5 disabled:cursor-not-allowed disabled:opacity-50">
+  <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> กลับไปที่ค่าเริ่มต้น (Reset)
+</button>
+  </div>
+
+  <div class="bg-slate-950 rounded-xl overflow-hidden border border-slate-800">
+    <canvas id="info01-canvas" role="img" aria-label="INFO01 · เทียบปริมาณรังสี" class="w-full h-[420px] md:h-[460px] block">
+      เบราว์เซอร์นี้ไม่รองรับภาพ canvas — ดูค่าและคำอธิบายด้านล่างแทน
+    </canvas>
+  </div>
+
+  <dl class="grid grid-cols-1 min-[380px]:grid-cols-2 lg:grid-cols-4 gap-3">
+  <div class="rounded-xl bg-amber-50 border border-amber-300 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-amber-800">รายการที่เลือก</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-amber-950 break-words"><span data-info01-value="label"></span></dd>
+  </div>
+  <div class="rounded-xl bg-cyan-50 border border-cyan-300 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-cyan-800">ปริมาณรังสี</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-cyan-950 break-words"><span data-info01-value="value"></span></dd>
+  </div>
+  <div class="rounded-xl bg-white border border-slate-200 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-slate-500">เทียบรังสีธรรมชาติ 1 ปี</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-slate-900 break-words"><span data-info01-value="natural"></span></dd>
+  </div>
+  <div class="rounded-xl bg-white border border-slate-200 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-slate-500">เทียบเกณฑ์ประชาชน 1 ปี</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-slate-900 break-words"><span data-info01-value="limit"></span></dd>
+  </div>
+  <div class="rounded-xl bg-white border border-slate-200 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-slate-500">กลุ่ม</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-slate-900 break-words"><span data-info01-value="group"></span></dd>
+  </div>
+  <div class="rounded-xl bg-pink-50 border border-pink-300 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-pink-800">ความหมาย</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-pink-950 break-words"><span data-info01-value="note"></span></dd>
+  </div>
+  <div class="rounded-xl bg-white border border-slate-200 p-3 min-w-0">
+    <dt class="text-[11px] font-bold text-slate-500">ที่มา</dt>
+    <dd class="mt-0.5 text-sm md:text-base font-bold text-slate-900 break-words"><span data-info01-value="source"></span></dd>
+  </div>
+</dl>
+
+  <div class="rounded-r-lg border-l-4 border-cyan-500 bg-slate-50 px-3 py-2">
+    <div class="text-[11px] font-bold text-slate-500">ตอนนี้เห็นอะไร</div>
+    <p id="info01-description" role="status" class="text-sm text-slate-800 leading-relaxed"></p>
+  </div>
+
+  <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 space-y-2">
+    <h4 class="font-bold text-slate-800">อ่านภาพนี้อย่างไร</h4>
+    <ul class="list-disc pl-5 space-y-1.5 leading-relaxed">
+      <li>แกนนอนเป็นสเกลลอการิทึม แต่ละช่องมากกว่าช่องก่อน 10 เท่า ความยาวแท่งที่ยาวกว่าเล็กน้อยจึงหมายถึงปริมาณมากกว่าหลายเท่า</li>
+      <li>เกณฑ์ขีดจำกัดเป็นเกณฑ์เพื่อการป้องกัน ไม่ใช่เส้นแบ่งว่าเกินแล้วจะมีอาการทันที</li>
+    </ul>
+  </div>
+
+  <details class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
+    <summary class="cursor-pointer font-bold text-slate-800">แบบจำลองนี้ใช้อะไร และมีข้อจำกัดอะไร</summary>
+    <ul class="list-disc pl-5 mt-3 space-y-1.5 leading-relaxed">
+      <li>ค่ามาจากตาราง 20.6 ของหนังสือเรียนและตาราง 20.1 ของคู่มือครู</li>
+      <li>อาการตามตารางหมายถึงการได้รับทั้งตัวในเวลาสั้น ผลจริงต่างกันตามบุคคลและการรักษา</li>
+      <li>เกณฑ์ประชาชนไม่รวมรังสีในธรรมชาติและการตรวจรักษาทางการแพทย์</li>
+    </ul>
+  </details>
+</div>
+
+<div class="flex flex-wrap gap-3">
+  <button type="button" onclick="openLearnPart('part-a')"
+    class="min-h-[44px] px-4 py-2 bg-cyan-600 hover:bg-cyan-700 text-white text-sm font-bold rounded-lg transition cursor-pointer flex items-center gap-1.5">
+    <i class="fa-solid fa-book-open" aria-hidden="true"></i> อ่านบทเรียน
+  </button>
+  <button type="button" onclick="showSection('home')"
+    class="min-h-[44px] px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold rounded-lg border border-slate-200 transition cursor-pointer flex items-center gap-1.5">
+    <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> กลับหน้าแรก
+  </button>
+</div>
+    </section>
+
+    <!-- ========================================================================
+         SECTION 4: PRACTICE (sec-practice) — PRA01 · 20 questions, Standard and Random modes
+         ======================================================================== -->
+    <section id="sec-practice" data-availability="available"
+      class="hidden max-w-4xl mx-auto space-y-6 animate-[fadeIn_0.3s_ease-out]">
+      <div class="bg-white p-5 md:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+        <div class="flex items-start gap-3">
+          <div class="w-12 h-12 shrink-0 bg-blue-100 text-blue-700 rounded-xl flex items-center justify-center text-xl">
+            <i class="fa-solid fa-pencil" aria-hidden="true"></i>
+          </div>
+          <div class="space-y-1">
+            <h2 tabindex="-1" class="text-xl md:text-2xl font-extrabold text-slate-900 focus:outline-none">
+              ฝึกทำโจทย์ (PRA01)
+            </h2>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              โจทย์ 20 ข้อ ครอบคลุมเนื้อหา PART A–E ตรวจคำตอบให้ทันที พร้อมคำอธิบายและวิธีคิดหลังตอบ
+              ทำซ้ำได้ไม่จำกัดครั้งและไม่บันทึกคะแนน
+            </p>
+          </div>
+        </div>
+
+        <!-- Setup: choose the mode -->
+        <div id="practice-setup" class="space-y-5">
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2">
+            <div class="text-sm font-bold text-slate-800">โจทย์ 20 ข้อ แบ่งเป็น 3 หมวด</div>
+            <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1">
+              <li><strong>หมวด 1</strong> แนวคิดเรื่องปฏิกิริยานิวเคลียร์ ฟิชชัน ฟิวชัน และรังสี (ปรนัย 7 ข้อ)</li>
+              <li><strong>หมวด 2</strong> การดุลสมการ พลังงานนิวเคลียร์ และอายุจากคาร์บอน-14 (ตัวเลข 8 ข้อ)</li>
+              <li><strong>หมวด 3</strong> การประยุกต์และการวิเคราะห์ (ป้ายเตือนรังสี สารติดตามในร่างกาย ดาวฤกษ์ เชื้อเพลิงโรงไฟฟ้า ฯลฯ 5 ข้อ)</li>
+            </ul>
+            <p class="text-xs text-slate-700">
+              คำตอบที่เป็นตัวเลขทั่วไปตรวจด้วยความคลาดเคลื่อนที่ยอมรับได้ ±3% ข้อที่คำนวณจากมวลอะตอมตรวจที่ ±1%
+              ส่วนเลขมวลและเลขอะตอมต้องตรงทุกหลัก ใส่เฉพาะตัวเลข (หน่วยกำหนดไว้ข้างช่องตอบ)
+            </p>
+          </div>
+
+          <fieldset class="space-y-2">
+            <legend class="text-sm font-bold text-slate-800 mb-1">เลือกโหมด</legend>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label
+                class="flex items-start gap-3 rounded-2xl border-2 border-slate-300 bg-white p-4 cursor-pointer min-h-[44px] has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-blue-600">
+                <input type="radio" name="practice-mode" value="standard" checked class="mt-1 w-5 h-5 accent-blue-600" />
+                <span class="space-y-1">
+                  <span class="block text-sm font-bold text-slate-900">โหมดมาตรฐาน</span>
+                  <span class="block text-xs text-slate-700">ใช้ตัวเลขเดียวกับตัวอย่างในตำราและบทเรียน</span>
+                </span>
+              </label>
+              <label
+                class="flex items-start gap-3 rounded-2xl border-2 border-slate-300 bg-white p-4 cursor-pointer min-h-[44px] has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-blue-600">
+                <input type="radio" name="practice-mode" value="random" class="mt-1 w-5 h-5 accent-blue-600" />
+                <span class="space-y-1">
+                  <span class="block text-sm font-bold text-slate-900">โหมดสุ่มตัวเลข</span>
+                  <span class="block text-xs text-slate-700">เปลี่ยนตัวเลขตามเลขที่ของผู้เรียน คำตอบและวิธีคิดคำนวณใหม่ให้ถูกต้องเสมอ</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div id="practice-number-field" class="hidden space-y-1 max-w-xs">
+            <label for="practice-number" class="block text-sm font-bold text-slate-800">เลขที่ (1–40)</label>
+            <input id="practice-number" type="text" inputmode="numeric" autocomplete="off" maxlength="3"
+              aria-describedby="practice-number-error"
+              class="w-full min-h-[44px] rounded-lg border-2 border-slate-300 px-3 py-2 text-base text-slate-900 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-200" />
+            <p id="practice-number-error" role="alert" class="hidden text-sm font-semibold text-rose-800"></p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <button type="button" id="practice-start"
+              class="min-h-[44px] px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow cursor-pointer flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-play" aria-hidden="true"></i> เริ่มทำโจทย์
+            </button>
+            <button type="button" onclick="showSection('learn')"
+              class="min-h-[44px] px-6 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold cursor-pointer flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-book-open" aria-hidden="true"></i> ทบทวนบทเรียน
+            </button>
+            <button type="button" onclick="showSection('home')"
+              class="min-h-[44px] px-6 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold cursor-pointer flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> กลับหน้าแรก
+            </button>
+          </div>
+        </div>
+
+        <!-- Workspace: the 20 questions -->
+        <div id="practice-workspace" class="hidden space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 rounded-2xl bg-slate-50 border border-slate-200 p-4">
+            <div class="space-y-1">
+              <div id="practice-score" class="text-base font-extrabold text-slate-900"></div>
+              <div id="practice-mode-label" class="text-xs text-slate-700"></div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="practice-new-set"
+                class="hidden min-h-[44px] px-4 py-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-sm font-bold cursor-pointer flex items-center gap-1.5">
+                <i class="fa-solid fa-shuffle" aria-hidden="true"></i> สุ่มชุดใหม่
+              </button>
+              <button type="button" id="practice-change"
+                class="min-h-[44px] px-4 py-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-sm font-bold cursor-pointer flex items-center gap-1.5">
+                <i class="fa-solid fa-sliders" aria-hidden="true"></i> เปลี่ยนโหมด
+              </button>
+            </div>
+          </div>
+          <div id="practice-navigator" class="space-y-3"></div>
+          <div id="practice-question"></div>
+          <div id="practice-status" role="status" aria-live="polite" class="sr-only"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SECTION 5: EXAM (sec-exam) — EXAM01 · 5 questions, 10 points, 15 minutes, pass 60%
+         ======================================================================== -->
+    <section id="sec-exam" data-availability="available"
+      class="hidden max-w-4xl mx-auto space-y-6 animate-[fadeIn_0.3s_ease-out]">
+      <div class="bg-white p-5 md:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+        <div class="flex items-start gap-3">
+          <div class="w-12 h-12 shrink-0 bg-indigo-100 text-indigo-700 rounded-xl flex items-center justify-center text-xl">
+            <i class="fa-solid fa-stopwatch" aria-hidden="true"></i>
+          </div>
+          <div class="space-y-1">
+            <h2 tabindex="-1" class="text-xl md:text-2xl font-extrabold text-slate-900 focus:outline-none">
+              สอบเก็บคะแนน (EXAM01)
+            </h2>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              ข้อสอบจับเวลาหัวข้อ 20.3–20.4 ปฏิกิริยานิวเคลียร์และการใช้รังสี ตรวจและตัดคะแนนอัตโนมัติเมื่อส่ง
+            </p>
+          </div>
+        </div>
+
+        <!-- START VIEW: warning panel, identity details, back and start buttons -->
+        <div id="exam-start-view" class="space-y-5">
+          <div id="exam-storage-warning" role="alert"
+            class="hidden rounded-xl bg-amber-50 border border-amber-400 p-3 text-sm text-amber-950">
+            <i class="fa-solid fa-triangle-exclamation mr-1" aria-hidden="true"></i>
+            เบราว์เซอร์นี้ไม่อนุญาตให้บันทึกข้อมูล (เช่น โหมดส่วนตัวหรือพื้นที่เต็ม) ข้อสอบยังทำได้
+            แต่จะกลับมาทำต่อหลังรีเฟรชหรือเก็บผลไว้ไม่ได้
+          </div>
+
+          <div id="exam-recovery" class="hidden rounded-2xl bg-blue-50 border-2 border-blue-500 p-4 space-y-3">
+            <div class="font-bold text-blue-950 flex items-center gap-2">
+              <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> มีข้อสอบที่ทำค้างไว้
+            </div>
+            <p id="exam-recovery-text" class="text-sm text-blue-950"></p>
+            <button type="button" id="exam-resume"
+              class="min-h-[44px] px-5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold cursor-pointer flex items-center gap-1.5">
+              <i class="fa-solid fa-play" aria-hidden="true"></i> ทำข้อสอบต่อ
+            </button>
+          </div>
+
+          <!-- Warning panel (shown before the identity form) -->
+          <div class="rounded-2xl bg-amber-50 border-2 border-amber-400 p-4 md:p-5 space-y-3">
+            <div class="font-extrabold text-amber-950 flex items-center gap-2">
+              <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> อ่านก่อนเริ่มสอบ
+            </div>
+            <ul class="list-disc pl-5 text-sm text-amber-950 space-y-1.5">
+              <li>
+                ข้อสอบ <strong data-exam-rule="questionCount"></strong> ข้อ ข้อละ <strong data-exam-rule="pointsPerQuestion"></strong>
+                คะแนน รวม <strong data-exam-rule="totalScore"></strong> คะแนน
+                (แนวคิด <strong data-exam-rule="conceptQuestions"></strong> ข้อ = <strong data-exam-rule="conceptPercent"></strong>%
+                · การคำนวณ <strong data-exam-rule="calculationQuestions"></strong> ข้อ = <strong data-exam-rule="calculationPercent"></strong>%)
+              </li>
+              <li>
+                เวลา <strong data-exam-rule="durationMinutes"></strong> นาที เริ่มนับเมื่อกด “เริ่มสอบ” เท่านั้น
+                เวลาเดินต่อแม้รีเฟรชหรือปิดหน้านี้ และจะไม่ได้เวลาเพิ่ม หมดเวลาแล้วระบบส่งให้อัตโนมัติ
+              </li>
+              <li>
+                เกณฑ์ผ่าน <strong data-exam-rule="passingScore"></strong> คะแนน (<strong data-exam-rule="passingPercent"></strong>%)
+                ข้อละ 2 คะแนน ไม่มีคะแนนบางส่วน ข้อที่ไม่ได้ตอบได้ 0 คะแนน
+              </li>
+              <li>
+                คำตอบตัวเลขทั่วไปตรวจด้วยความคลาดเคลื่อนที่ยอมรับได้ ±<strong data-exam-rule="tolerancePercent"></strong>%
+                ข้อที่คำนวณจากมวลอะตอมตรวจที่ ±1% ส่วนเลขมวลและเลขอะตอมต้องตรงทุกหลัก
+                ใส่เฉพาะตัวเลข (หน่วยกำหนดไว้ข้างช่องตอบ) ส่งแล้วแก้ไขไม่ได้
+              </li>
+              <li>
+                ชื่อ ชั้น เลขที่ และผลคะแนนเก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น (Local Storage) ไม่ส่งออกจากเครื่อง
+                ผลนี้ใช้ฝึกซ้อม จึงไม่ใช่คะแนนทางการ และผู้ที่แก้ข้อมูลในเบราว์เซอร์ได้อาจเปลี่ยนผลได้
+              </li>
+            </ul>
+          </div>
+
+          <!-- Identity details (plain fields; no form element) -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="space-y-1 md:col-span-3">
+              <label for="exam-name" class="block text-sm font-bold text-slate-800">ชื่อ-นามสกุล</label>
+              <input id="exam-name" type="text" autocomplete="off" maxlength="60" aria-describedby="exam-name-error"
+                aria-invalid="false"
+                class="w-full min-h-[44px] rounded-lg border-2 border-slate-300 px-3 py-2 text-base text-slate-900 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-200 aria-[invalid=true]:border-rose-600" />
+              <p id="exam-name-error" role="alert" class="hidden text-sm font-semibold text-rose-800"></p>
+            </div>
+            <div class="space-y-1 md:col-span-2">
+              <label for="exam-class" class="block text-sm font-bold text-slate-800">ชั้น/ห้อง (เช่น ม.6/1)</label>
+              <input id="exam-class" type="text" autocomplete="off" maxlength="20" aria-describedby="exam-class-error"
+                aria-invalid="false"
+                class="w-full min-h-[44px] rounded-lg border-2 border-slate-300 px-3 py-2 text-base text-slate-900 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-200 aria-[invalid=true]:border-rose-600" />
+              <p id="exam-class-error" role="alert" class="hidden text-sm font-semibold text-rose-800"></p>
+            </div>
+            <div class="space-y-1">
+              <label for="exam-number" class="block text-sm font-bold text-slate-800">เลขที่ (1–40)</label>
+              <input id="exam-number" type="text" inputmode="numeric" autocomplete="off" maxlength="3"
+                aria-describedby="exam-number-error" aria-invalid="false"
+                class="w-full min-h-[44px] rounded-lg border-2 border-slate-300 px-3 py-2 text-base text-slate-900 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-200 aria-[invalid=true]:border-rose-600" />
+              <p id="exam-number-error" role="alert" class="hidden text-sm font-semibold text-rose-800"></p>
+            </div>
+          </div>
+          <p id="exam-start-error" role="alert" class="hidden text-sm font-semibold text-rose-800"></p>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <button type="button" onclick="showSection('home')"
+              class="min-h-[44px] px-6 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold cursor-pointer flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> กลับหน้าแรก
+            </button>
+            <button type="button" id="exam-start"
+              class="min-h-[44px] px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow cursor-pointer flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-play" aria-hidden="true"></i> เริ่มสอบ
+            </button>
+          </div>
+
+          <div id="exam-last-result" class="hidden rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2">
+            <p id="exam-last-result-text" class="text-sm text-slate-800"></p>
+            <button type="button" id="exam-clear-result"
+              class="min-h-[44px] px-4 py-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-sm font-bold cursor-pointer flex items-center gap-1.5">
+              <i class="fa-solid fa-trash-can" aria-hidden="true"></i> ลบผลที่บันทึกไว้
+            </button>
+          </div>
+        </div>
+
+        <!-- RUNNING VIEW -->
+        <div id="exam-running-view" class="hidden space-y-4">
+          <div class="sticky top-0 z-20 -mx-1 px-1 py-2 bg-white/95 backdrop-blur space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div id="exam-timer-box"
+                class="flex items-center gap-2 rounded-xl border-2 border-slate-300 bg-slate-50 px-4 py-2">
+                <i class="fa-solid fa-stopwatch text-slate-700" aria-hidden="true"></i>
+                <span class="text-xs font-bold text-slate-700">เวลาที่เหลือ</span>
+                <span id="exam-timer" role="timer" class="text-2xl font-extrabold font-mono text-slate-900">15:00</span>
+              </div>
+              <div class="text-right space-y-0.5">
+                <div id="exam-progress" class="text-sm font-bold text-slate-900"></div>
+                <div id="exam-code" class="text-xs text-slate-700"></div>
+              </div>
+            </div>
+            <p id="exam-timer-urgent" class="hidden text-sm font-extrabold text-rose-800">
+              <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> เหลือเวลาไม่ถึง 1 นาที
+              หมดเวลาแล้วระบบจะส่งข้อสอบให้อัตโนมัติ
+            </p>
+          </div>
+          <div id="exam-running-storage-warning" role="alert"
+            class="hidden rounded-xl bg-amber-50 border border-amber-400 p-3 text-sm text-amber-950">
+            <i class="fa-solid fa-triangle-exclamation mr-1" aria-hidden="true"></i>
+            บันทึกคำตอบในเบราว์เซอร์ไม่สำเร็จ คำตอบที่ทำอยู่ยังไม่หาย แต่หากรีเฟรชหน้านี้ คำตอบอาจสูญหาย
+          </div>
+          <div id="exam-navigator" class="flex flex-wrap gap-2"></div>
+          <div id="exam-question"></div>
+
+          <div class="border-t border-slate-200 pt-4 space-y-3">
+            <button type="button" id="exam-submit"
+              class="min-h-[44px] px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow cursor-pointer flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> ส่งข้อสอบ
+            </button>
+            <div id="exam-confirm" class="hidden rounded-2xl bg-amber-50 border-2 border-amber-400 p-4 space-y-3">
+              <p id="exam-confirm-text" class="text-sm font-bold text-amber-950"></p>
+              <div class="flex flex-col sm:flex-row gap-3">
+                <button type="button" id="exam-confirm-yes"
+                  class="min-h-[44px] px-5 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold cursor-pointer">
+                  ยืนยันส่งข้อสอบ
+                </button>
+                <button type="button" id="exam-confirm-no"
+                  class="min-h-[44px] px-5 py-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-sm font-bold cursor-pointer">
+                  กลับไปทำต่อ
+                </button>
+              </div>
+            </div>
+          </div>
+          <div id="exam-status" role="status" aria-live="polite" class="sr-only"></div>
+        </div>
+
+        <!-- RESULT VIEW -->
+        <div id="exam-result-view" class="hidden space-y-5">
+          <h3 id="exam-result-heading" tabindex="-1" class="text-lg font-extrabold text-slate-900 focus:outline-none">
+            ผลการสอบ
+          </h3>
+          <p id="exam-result-notice" role="status"
+            class="hidden rounded-xl bg-amber-50 border border-amber-400 p-3 text-sm font-semibold text-amber-950"></p>
+          <div id="exam-result-summary"></div>
+          <div class="space-y-2">
+            <h4 class="text-base font-extrabold text-slate-900">เฉลยและวิธีคิดรายข้อ</h4>
+            <ol id="exam-result-review" class="space-y-4"></ol>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <button type="button" id="exam-again"
+              class="min-h-[44px] px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow cursor-pointer flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-rotate-right" aria-hidden="true"></i> กลับไปหน้าเริ่มสอบ
+            </button>
+            <button type="button" onclick="showSection('practice')"
+              class="min-h-[44px] px-6 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold cursor-pointer flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-pencil" aria-hidden="true"></i> ฝึกทำโจทย์เพิ่ม
+            </button>
+            <button type="button" onclick="showSection('home')"
+              class="min-h-[44px] px-6 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold cursor-pointer flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> กลับหน้าแรก
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer class="bg-[#070b14] text-slate-400 py-10 border-t border-slate-800/80 mt-12 text-center">
+    <div class="max-w-5xl mx-auto px-4 flex flex-col items-center space-y-2">
+      <div class="font-bold text-slate-100 text-xs sm:text-sm md:text-base tracking-wide">
+        รายวิชา ฟิสิกส์ 6 รหัสวิชา ว33206 โรงเรียนห้องสอนศึกษา ในพระอุปถัมภ์ฯ
+      </div>
+      <p class="text-[11px] sm:text-xs md:text-sm text-slate-400">
+        บทที่ 20 ฟิสิกส์นิวเคลียร์และฟิสิกส์อนุภาค (20.3–20.4 ปฏิกิริยานิวเคลียร์ ประโยชน์และการป้องกันรังสี) ตามหลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน
+        (ฉบับปรับปรุง พ.ศ. 2560) สสวท.
+      </p>
+      <div class="flex items-center justify-center flex-wrap gap-2 text-xs text-slate-400 pt-1">
+        <span class="text-cyan-400 font-mono font-bold">&lt;/&gt;</span>
+        <span class="font-mono text-slate-300">DEV: Nopphorn Somboonchai</span>
+        <span class="text-slate-600">·</span>
+        <span class="inline-flex items-center gap-1.5 text-cyan-400">
+          <svg class="w-4 h-4 inline-block text-cyan-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 2L3.5 6.87v9.74L12 21.5l8.5-4.89V6.87L12 2zm0 2.24l6.5 3.73v7.46L12 19.16l-6.5-3.73V7.97L12 4.24z" />
+          </svg>
+          <span class="text-slate-300 font-sans">Physics Standard v1.13.0</span>
+        </span>
+      </div>
+      <p class="text-[10px] sm:text-[11px] text-slate-500 pt-0.5">
+        © 2026 Interactive Physics Learning Portal. สงวนลิขสิทธิ์เพื่อการศึกษา
+      </p>
+    </div>
+  </footer>
+
+  <!-- Production esbuild Bundle -->
+  <script src="./dist/bundle.js"></script>
+</body>
+
+</html>
